@@ -55,7 +55,7 @@ class ReplayIntegrityTests(unittest.TestCase):
                     MODULE.validate_consistency("example", "co-cddo/example", root)
                 (root / filename).write_text(original, encoding="utf-8")
 
-    def test_each_canonical_output_is_compared_byte_for_byte(self):
+    def test_each_canonical_output_uses_its_declared_comparison(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             generated, committed = root / "generated", root / "committed"
