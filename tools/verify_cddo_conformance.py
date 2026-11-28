@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
 CATALOGUE_SHA = "229057ee48f9c7485b7fae49d01438dce3d7cebb"
+CANDIDATE_CATALOGUE_SHA = "17c948a39d9b8e9d62e4c42527417ea2a4f9dc71"
 TARGETS = {
     "mog-navigator": ("co-cddo/MoG-Navigator", "fefdc8e98d2f7e58e95483f505dc1046bec6482e"),
     "ocdo-data-foundations": ("co-cddo/ocdo-data-foundations", "39a05f88e554884a9ab6a1975d26114f6e93c3e4"),
@@ -126,9 +127,14 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
 
 
 def main() -> int:
+    candidate = "--candidate" in sys.argv[1:]
+    unknown = [arg for arg in sys.argv[1:] if arg != "--candidate"]
+    if unknown:
+        raise SystemExit(f"unknown arguments: {unknown}")
+    checker_sha = CANDIDATE_CATALOGUE_SHA if candidate else CATALOGUE_SHA
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = ROOT / "cddo-conformance-artifacts"
+    artifact_root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
     if artifact_root.exists():
         raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
     artifact_root.mkdir()
@@ -137,7 +143,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="gds-dtx-conformance-") as tmp:
             temp = pathlib.Path(tmp)
             catalogue = temp / "catalogue"
-            checkout(CATALOGUE, CATALOGUE_SHA, catalogue)
+            checkout(CATALOGUE, checker_sha, catalogue)
             checker = catalogue / "tools" / "conformance.py"
             if not checker.is_file():
                 raise RuntimeError("Pinned catalogue commit lacks tools/conformance.py")
@@ -164,7 +170,8 @@ def main() -> int:
 
                 generated_dir = source / "docs" / "conformance"
                 validate_consistency(slug, full_name, generated_dir)
-                compare_outputs(slug, generated_dir, evidence)
+                if not candidate:
+                    compare_outputs(slug, generated_dir, evidence)
 
                 target = artifact_root / slug
                 target.mkdir()
@@ -174,7 +181,8 @@ def main() -> int:
 
         if tree_digest(evidence_root) != before:
             raise AssertionError("committed conformance evidence tree changed during replay")
-        print("PASS all three pinned snapshots; committed evidence tree unchanged")
+        label = "candidate" if candidate else "canonical"
+        print(f"PASS all three {label} snapshots using checker {checker_sha}; committed evidence tree unchanged")
         return 0
     except Exception:
         shutil.rmtree(artifact_root, ignore_errors=True)
