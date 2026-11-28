@@ -16,5 +16,8 @@
     "Establish trusted source feeds and a propose-only self-updating routine",
     "Cut MOG-1.2.0: DSIT dissolution booked from the public record",
     "Stand up MoG Navigator as an autonomous module"
-  ]
+  ],
+  "license": {
+    "spdx_id": "MIT"
+  }
 }
