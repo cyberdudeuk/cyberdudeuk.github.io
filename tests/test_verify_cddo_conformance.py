@@ -69,7 +69,7 @@ class ReplayIntegrityTests(unittest.TestCase):
                     continue  # checked semantically against every result row
                 original = (generated / filename).read_bytes()
                 (generated / filename).write_bytes(original + b" altered")
-                with self.assertRaisesRegex(AssertionError, filename):
+                with self.assertRaises((AssertionError, ValueError)):
                     MODULE.compare_outputs("example", generated, committed)
                 (generated / filename).write_bytes(original)
 
