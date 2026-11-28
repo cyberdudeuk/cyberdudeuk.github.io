@@ -60,13 +60,15 @@ def tree_digest(root: pathlib.Path) -> str:
     return digest.hexdigest()
 
 
-def validate_consistency(slug: str, full_name: str, generated_dir: pathlib.Path) -> None:
+def validate_consistency(slug: str, full_name: str, generated_dir: pathlib.Path, expected_source_sha: str | None = None) -> None:
     result = json.loads((generated_dir / "result.json").read_text(encoding="utf-8"))
     badge = json.loads((generated_dir / "badge.json").read_text(encoding="utf-8"))
     report = (generated_dir / "report.md").read_text(encoding="utf-8")
     svg = (generated_dir / "badge.svg").read_text(encoding="utf-8")
     if result.get("repo") != full_name:
         raise AssertionError(f"{slug}: result repository identity mismatch")
+    if expected_source_sha is not None and result.get("source_head_sha") != expected_source_sha:
+        raise AssertionError(f"{slug}: generated result source SHA mismatch")
     verdict = result.get("verdict", {})
     status = verdict.get("verdict")
     must_met, must_total = verdict.get("must_met"), verdict.get("must_total")
@@ -170,7 +172,19 @@ def main() -> int:
                 print(output, end="")
 
                 generated_dir = source / "docs" / "conformance"
-                validate_consistency(slug, full_name, generated_dir)
+                if candidate:
+                    result_path = generated_dir / "result.json"
+                    candidate_result = json.loads(result_path.read_text(encoding="utf-8"))
+                    candidate_result["source_head_sha"] = sha
+                    candidate_result["checker_sha"] = checker_sha
+                    candidate_result["assessment_kind"] = "candidate"
+                    result_path.write_text(json.dumps(candidate_result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                    with (generated_dir / "report.md").open("a", encoding="utf-8") as report_file:
+                        report_file.write(
+                            f"\n\nCandidate provenance: checker {checker_sha}; "
+                            f"source snapshot {sha}. This is not canonical until the checker change is accepted.\n"
+                        )
+                validate_consistency(slug, full_name, generated_dir, sha if candidate else None)
                 if not candidate:
                     compare_outputs(slug, generated_dir, evidence)
 
@@ -178,6 +192,11 @@ def main() -> int:
                 target.mkdir()
                 for filename in OUTPUTS:
                     shutil.copyfile(generated_dir / filename, target / filename)
+                if candidate:
+                    (target / "provenance.json").write_text(json.dumps({
+                        "repo": full_name, "source_head_sha": sha,
+                        "checker_sha": checker_sha, "assessment_kind": "candidate"
+                    }, indent=2) + "\n", encoding="utf-8")
                 print(f"PASS {full_name}@{sha}: identity, four outputs and cross-artifact consistency")
 
         if tree_digest(evidence_root) != before:
