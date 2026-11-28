@@ -77,6 +77,16 @@ def validate_consistency(slug: str, full_name: str, generated_dir: pathlib.Path)
         raise AssertionError(f"{slug}: SVG/report identity or badge mismatch")
 
 
+def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathlib.Path) -> None:
+    for filename in OUTPUTS:
+        generated = generated_dir / filename
+        committed = committed_dir / filename
+        if not generated.is_file() or not committed.is_file():
+            raise AssertionError(f"{slug}: missing output {filename}")
+        if generated.read_bytes() != committed.read_bytes():
+            raise AssertionError(f"{slug}: canonical output differs: {filename}")
+
+
 def main() -> int:
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
@@ -116,13 +126,7 @@ def main() -> int:
 
                 generated_dir = source / "docs" / "conformance"
                 validate_consistency(slug, full_name, generated_dir)
-                for filename in OUTPUTS:
-                    generated = generated_dir / filename
-                    committed = evidence / filename
-                    if not generated.is_file() or not committed.is_file():
-                        raise AssertionError(f"{slug}: missing output {filename}")
-                    if generated.read_bytes() != committed.read_bytes():
-                        raise AssertionError(f"{slug}: canonical output differs: {filename}")
+                compare_outputs(slug, generated_dir, evidence)
 
                 target = artifact_root / slug
                 target.mkdir()
