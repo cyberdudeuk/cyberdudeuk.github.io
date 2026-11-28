@@ -1,0 +1,69 @@
+"""Independent regression tests for the CDDO replay integrity guard."""
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import patch
+
+MODULE_PATH = pathlib.Path(__file__).resolve().parents[1] / "tools" / "verify_cddo_conformance.py"
+SPEC = importlib.util.spec_from_file_location("verify_cddo_conformance", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(MODULE)
+
+
+class ReplayIntegrityTests(unittest.TestCase):
+    def make_outputs(self, root: pathlib.Path) -> None:
+        (root / "result.json").write_text(
+            '{"repo":"co-cddo/example","verdict":{"verdict":"NOT READY","must_met":2,"must_total":3}}',
+            encoding="utf-8")
+        (root / "badge.json").write_text(
+            '{"message":"not ready · MUST 2/3"}', encoding="utf-8")
+        (root / "badge.svg").write_text(
+            '<svg aria-label="not ready · MUST 2/3">not ready · MUST 2/3</svg>',
+            encoding="utf-8")
+        (root / "report.md").write_text(
+            "# co-cddo/example\nNOT READY — 2 of 3 applicable MUST checks met",
+            encoding="utf-8")
+
+    def test_evidence_tree_digest_is_stable_and_detects_mutation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "report.md").write_text("original", encoding="utf-8")
+            before = MODULE.tree_digest(root)
+            self.assertEqual(before, MODULE.tree_digest(root))
+            (root / "report.md").write_text("changed", encoding="utf-8")
+            self.assertNotEqual(before, MODULE.tree_digest(root))
+
+    def test_all_four_outputs_must_be_consistent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self.make_outputs(root)
+            MODULE.validate_consistency("example", "co-cddo/example", root)
+            for filename in ("report.md", "result.json", "badge.json", "badge.svg"):
+                original = (root / filename).read_text(encoding="utf-8")
+                (root / filename).write_text(original + " altered", encoding="utf-8")
+                with self.assertRaises(AssertionError, msg=filename):
+                    MODULE.validate_consistency("example", "co-cddo/example", root)
+                (root / filename).write_text(original, encoding="utf-8")
+
+    def test_wrong_repository_identity_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self.make_outputs(root)
+            with self.assertRaises(AssertionError):
+                MODULE.validate_consistency("example", "co-cddo/other", root)
+
+    def test_checkout_rejects_wrong_resolved_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = pathlib.Path(tmp) / "checkout"
+            outputs = iter(("", "", "", "deadbeef\n"))
+            with patch.object(MODULE, "run", side_effect=lambda *a, **k: next(outputs)):
+                with self.assertRaisesRegex(AssertionError, "checkout SHA mismatch"):
+                    MODULE.checkout("https://example.invalid/repo.git", "a" * 40, destination)
+
+
+if __name__ == "__main__":
+    unittest.main()
