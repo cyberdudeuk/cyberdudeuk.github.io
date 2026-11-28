@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fail-closed replay of the pinned canonical GDS-DTX checker.
 
-Source repositories are fetched read-only at exact commits. Generated files are
-compared byte-for-byte with committed evidence before any workflow artefact is
-staged. The committed evidence tree is never a destination for generated files.
+Source repositories are fetched read-only at exact commits. Generated outputs are compared with committed evidence using exact canonical-field,
+JSON, or SVG-semantic checks as appropriate; the enriched report is cross-checked
+against every result row. The committed evidence tree is never a destination for
+generated files.
 """
 from __future__ import annotations
 
