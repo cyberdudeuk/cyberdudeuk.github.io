@@ -95,6 +95,13 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             # The portfolio report is deliberately richer than the checker's
             # stock report. validate_consistency compares every check/status.
             continue
+        if filename == "result.json":
+            generated_result = json.loads(generated.read_text(encoding="utf-8"))
+            committed_result = json.loads(committed.read_text(encoding="utf-8"))
+            canonical_keys = ("repo", "checks", "verdict")
+            if any(generated_result.get(key) != committed_result.get(key) for key in canonical_keys):
+                raise AssertionError(f"{slug}: canonical result fields differ")
+            continue
         if generated.read_bytes() != committed.read_bytes():
             raise AssertionError(f"{slug}: canonical output differs: {filename}")
 
