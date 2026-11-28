@@ -49,6 +49,23 @@ class ReplayIntegrityTests(unittest.TestCase):
                     MODULE.validate_consistency("example", "co-cddo/example", root)
                 (root / filename).write_text(original, encoding="utf-8")
 
+
+    def test_each_canonical_output_is_compared_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            generated, committed = root / "generated", root / "committed"
+            generated.mkdir()
+            committed.mkdir()
+            self.make_outputs(generated)
+            self.make_outputs(committed)
+            MODULE.compare_outputs("example", generated, committed)
+            for filename in MODULE.OUTPUTS:
+                original = (generated / filename).read_bytes()
+                (generated / filename).write_bytes(original + b" altered")
+                with self.assertRaisesRegex(AssertionError, filename):
+                    MODULE.compare_outputs("example", generated, committed)
+                (generated / filename).write_bytes(original)
+
     def test_wrong_repository_identity_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
