@@ -34,6 +34,7 @@ def run(args: list[str], *, cwd: pathlib.Path | None = None,
     result = subprocess.run(args, cwd=cwd, check=False, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode not in allowed_codes:
+        sys.stderr.write(result.stdout)
         raise subprocess.CalledProcessError(result.returncode, args, output=result.stdout)
     return result.stdout
 
