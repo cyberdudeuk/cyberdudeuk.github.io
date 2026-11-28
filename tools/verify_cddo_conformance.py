@@ -127,7 +127,7 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
 def main() -> int:
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = ROOT / ".cddo-conformance-artifacts"
+    artifact_root = ROOT / "cddo-conformance-artifacts"
     if artifact_root.exists():
         raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
     artifact_root.mkdir()
