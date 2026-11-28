@@ -37,18 +37,23 @@ class ReplayIntegrityTests(unittest.TestCase):
             (root / "report.md").write_text("changed", encoding="utf-8")
             self.assertNotEqual(before, MODULE.tree_digest(root))
 
-    def test_all_four_outputs_must_be_consistent(self):
+    def test_cross_artifact_consistency_rejects_conflicting_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             self.make_outputs(root)
             MODULE.validate_consistency("example", "co-cddo/example", root)
-            for filename in ("report.md", "result.json", "badge.json", "badge.svg"):
+            cases = {
+                "report.md": ("NOT READY", "READY"),
+                "badge.json": ("not ready · MUST 2/3", "ready · MUST 2/3"),
+                "badge.svg": ("not ready · MUST 2/3", "ready · MUST 2/3"),
+                "result.json": ('"co-cddo/example"', '"co-cddo/other"'),
+            }
+            for filename, (old, new) in cases.items():
                 original = (root / filename).read_text(encoding="utf-8")
-                (root / filename).write_text(original + " altered", encoding="utf-8")
+                (root / filename).write_text(original.replace(old, new), encoding="utf-8")
                 with self.assertRaises(AssertionError, msg=filename):
                     MODULE.validate_consistency("example", "co-cddo/example", root)
                 (root / filename).write_text(original, encoding="utf-8")
-
 
     def test_each_canonical_output_is_compared_byte_for_byte(self):
         with tempfile.TemporaryDirectory() as tmp:
