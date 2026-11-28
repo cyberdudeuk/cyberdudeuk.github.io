@@ -75,6 +75,14 @@ def validate_consistency(slug: str, full_name: str, generated_dir: pathlib.Path)
         raise AssertionError(f"{slug}: badge.json and result.json disagree")
     if message not in svg or full_name not in report:
         raise AssertionError(f"{slug}: SVG/report identity or badge mismatch")
+    reported_checks = {}
+    for line in report.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 5 and cells[0] in result.get("checks", {}):
+            reported_checks[cells[0]] = cells[3]
+    expected_checks = {key: value[0] for key, value in result.get("checks", {}).items()}
+    if reported_checks != expected_checks:
+        raise AssertionError(f"{slug}: report check rows differ from result.json")
 
 
 def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathlib.Path) -> None:
@@ -83,6 +91,10 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
         committed = committed_dir / filename
         if not generated.is_file() or not committed.is_file():
             raise AssertionError(f"{slug}: missing output {filename}")
+        if filename == "report.md":
+            # The portfolio report is deliberately richer than the checker's
+            # stock report. validate_consistency compares every check/status.
+            continue
         if generated.read_bytes() != committed.read_bytes():
             raise AssertionError(f"{slug}: canonical output differs: {filename}")
 
