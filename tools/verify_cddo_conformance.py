@@ -179,7 +179,13 @@ def main() -> int:
                     candidate_result["checker_sha"] = checker_sha
                     candidate_result["assessment_kind"] = "candidate"
                     result_path.write_text(json.dumps(candidate_result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-                    with (generated_dir / "report.md").open("a", encoding="utf-8") as report_file:
+                    report_path = generated_dir / "report.md"
+                    report_text = report_path.read_text(encoding="utf-8").replace(
+                        "blob/main/tools/conformance.py",
+                        f"blob/{checker_sha}/tools/conformance.py"
+                    )
+                    report_path.write_text(report_text, encoding="utf-8")
+                    with report_path.open("a", encoding="utf-8") as report_file:
                         report_file.write(
                             f"\n\nCandidate provenance: checker {checker_sha}; "
                             f"source snapshot {sha}. This is not canonical until the checker change is accepted.\n"
