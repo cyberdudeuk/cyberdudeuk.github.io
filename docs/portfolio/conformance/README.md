@@ -12,6 +12,9 @@
 
 Each repository folder contains the 25-check Markdown report, checker-shaped result JSON, badge SVG/JSON, the metadata JSON used by the checker and a complete recursive source-tree manifest (path, mode, blob SHA and size). Each report includes evidence, migration-specific remediation and source-side execution steps.
 
+
+**Assessment limitation / independent audit:** replay validates reproducibility, not semantic correctness. The checker has an independent audit with material concerns about release-note/known-issues coverage (SC-05), workflow permissions semantics (GA-02), trigger parsing (GA-03), regex security heuristics (GA-04–06), and output integrity coverage. Treat the repository verdicts as **provisional** until these are corrected, tested against false positives/negatives, and the three assessments recalculated. See [independent checker audit](checker-independent-audit-2026-11-28.md).
+
 **Execution:** the canonical checker self-test and `--write` passed in [workflow run #46160267470](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46160267470) against full temporary clones pinned to the three source commits. All 25 checks and verdicts matched the committed JSON for all three repositories. The four canonical outputs per repository were uploaded as artifact `cddo-conformance-canonical-output` (artifact ID `15269515207`). Source branch creation was denied with HTTP 403, so the canonical files are not yet committed into the source repositories. No source repository was changed.
 
 **Scope:** exactly the three repositories named above. No other `co-cddo` repository is included.
