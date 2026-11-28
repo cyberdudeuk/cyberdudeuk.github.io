@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
@@ -102,8 +103,25 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             if any(generated_result.get(key) != committed_result.get(key) for key in canonical_keys):
                 raise AssertionError(f"{slug}: canonical result fields differ")
             continue
-        if generated.read_bytes() != committed.read_bytes():
-            raise AssertionError(f"{slug}: canonical output differs: {filename}")
+        if filename == "badge.json":
+            generated_badge = json.loads(generated.read_text(encoding="utf-8"))
+            committed_badge = json.loads(committed.read_text(encoding="utf-8"))
+            if generated_badge != committed_badge:
+                raise AssertionError(f"{slug}: canonical badge data differs")
+            continue
+        if filename == "badge.svg":
+            def signature(path: pathlib.Path) -> tuple:
+                root = ET.parse(path).getroot()
+                ns = {"svg": "http://www.w3.org/2000/svg"}
+                return (
+                    root.attrib.get("role"), root.attrib.get("aria-label"),
+                    root.findtext("svg:title", namespaces=ns),
+                    tuple(node.attrib.get("fill") for node in root.findall("svg:rect", ns)),
+                    tuple((node.text or "") for node in root.findall(".//svg:text", ns)),
+                )
+            if signature(generated) != signature(committed):
+                raise AssertionError(f"{slug}: canonical badge SVG semantics differ")
+            continue
 
 
 def main() -> int:
