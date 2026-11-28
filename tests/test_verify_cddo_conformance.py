@@ -83,7 +83,7 @@ class ReplayIntegrityTests(unittest.TestCase):
     def test_checkout_rejects_wrong_resolved_commit(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = pathlib.Path(tmp) / "checkout"
-            outputs = iter(("", "", "", "deadbeef\n"))
+            outputs = iter(("", "", "", "", "deadbeef\n"))
             with patch.object(MODULE, "run", side_effect=lambda *a, **k: next(outputs)):
                 with self.assertRaisesRegex(AssertionError, "checkout SHA mismatch"):
                     MODULE.checkout("https://example.invalid/repo.git", "a" * 40, destination)
