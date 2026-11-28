@@ -9,5 +9,8 @@
   "commit_summaries": [
     "Create basic CI workflow with GitHub Actions",
     "Initial commit"
-  ]
+  ],
+  "license": {
+    "spdx_id": "MIT"
+  }
 }
