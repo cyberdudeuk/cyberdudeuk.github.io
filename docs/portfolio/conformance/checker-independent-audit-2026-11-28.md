@@ -34,3 +34,16 @@ The replay demonstrates reproducibility of the checker output for the three pinn
 5. Reconcile the latest PR head and replay revision; report any mismatch as UNVERIFIED.
 
 No source CDDO repository has been modified by this audit.
+
+## Follow-up code inspection (same pinned revision)
+
+A full-file read refined the initial findings:
+
+- **SC-05 confirmed:** for public repositories with unknown third-party impact, it tests changelog file presence, any SemVer-like token anywhere in the file, and `meta.has_issues` defaulting to `true`. That is not evidence that release notes, known issues, and semantic versioning are all substantively met. Missing metadata silently defaults to optimistic `true`. Owner-confirmed `third_party_impact: false` makes the check N/A. Proposed correction: require explicit third-party-impact evidence and a human evidence review of changelog/release/known-issues content, or mark MANUAL until implemented; never default missing known-issues metadata to true.
+- **GA-02 confirmed, with nuance:** it tests for a workflow-level `permissions:` declaration, and separately catches `permissions: write-all`. Job-level least-privilege declarations can be legitimate, but the current checker may fail them as missing workflow-level permissions. Also it is regex-based and does not calculate effective permissions or inherited/reusable-workflow context. Proposed correction: parse YAML and evaluate effective workflow/job permission scopes. A workflow-wide restrictive block may still be a sensible default; assess policy separately from validity.
+- **GA-03 confirmed, but not entirely untested:** existing self-test includes mapping-form `pull_request_target` and flow-style `workflow_run`. However trigger parsing remains regex and fixtures do not cover all YAML forms, quoting, anchors, malformed files or nested edge cases. This is a coverage gap, not a claim that the current known forms all fail.
+- **GA-04 confirmed:** run extraction and injection regex are line-based and not a complete shell/GitHub-expression AST. The tests cover env-safe interpolation and direct issue-body interpolation in a multiline run, not scripts, composite/reusable actions or all expression forms.
+- **GA-05/06 confirmed:** secret names are heuristics; they cannot reliably identify arbitrary PATs or prove that AWS credentials are exclusively OIDC.
+- **Replay integrity confirmed:** the replay workflow compared `checks` and `verdict` in JSON, not every report/badge/metadata artifact. Full-file self-test is a synthetic suite using the same evaluator; it is not independent expected-result validation for every rule.
+
+This appendix supersedes broad wording in the earlier audit where it implied a specific parser defect without distinguishing tested forms from untested edge cases. The verdicts stay provisional pending correction and test evidence.
