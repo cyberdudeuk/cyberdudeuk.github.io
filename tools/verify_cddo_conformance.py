@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Run the pinned GDS-DTX conformance checker against exact public CDDO snapshots.
+"""Fail-closed replay of the pinned canonical GDS-DTX checker.
 
-This is read-only with respect to the source repositories. It clones the source
-commits into a temporary directory, runs the catalogue checker's self-test and
---write locally, then compares the resulting checks/verdicts with the committed
-portfolio evidence.
+Source repositories are fetched read-only at exact commits. Generated files are
+compared byte-for-byte with committed evidence before any workflow artefact is
+staged. The committed evidence tree is never a destination for generated files.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
-import shutil
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -23,10 +23,13 @@ TARGETS = {
     "ocdo-data-foundations": ("co-cddo/ocdo-data-foundations", "39a05f88e554884a9ab6a1975d26114f6e93c3e4"),
     "ukgov-metadata-exchange-model": ("co-cddo/ukgov-metadata-exchange-model", "3e6c6f5eb6dda6e90ca956d0273f3698fd584212"),
 }
+OUTPUTS = ("report.md", "result.json", "badge.svg", "badge.json")
 
 
-def run(args: list[str], *, cwd: pathlib.Path | None = None, allowed_codes: tuple[int, ...] = (0,)) -> str:
-    result = subprocess.run(args, cwd=cwd, check=False, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+def run(args: list[str], *, cwd: pathlib.Path | None = None,
+        allowed_codes: tuple[int, ...] = (0,)) -> str:
+    result = subprocess.run(args, cwd=cwd, check=False, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode not in allowed_codes:
         raise subprocess.CalledProcessError(result.returncode, args, output=result.stdout)
     return result.stdout
@@ -38,56 +41,102 @@ def checkout(url: str, sha: str, destination: pathlib.Path) -> None:
     run(["git", "-C", str(destination), "remote", "add", "origin", url])
     run(["git", "-C", str(destination), "fetch", "--depth=1", "origin", sha])
     run(["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"])
+    actual = run(["git", "-C", str(destination), "rev-parse", "HEAD"]).strip()
+    if actual != sha:
+        raise AssertionError(f"checkout SHA mismatch: expected {sha}, got {actual}")
+
+
+def tree_digest(root: pathlib.Path) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(p for p in root.rglob("*") if p.is_file()):
+        digest.update(path.relative_to(root).as_posix().encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def validate_consistency(slug: str, full_name: str, generated_dir: pathlib.Path) -> None:
+    result = json.loads((generated_dir / "result.json").read_text(encoding="utf-8"))
+    badge = json.loads((generated_dir / "badge.json").read_text(encoding="utf-8"))
+    report = (generated_dir / "report.md").read_text(encoding="utf-8")
+    svg = (generated_dir / "badge.svg").read_text(encoding="utf-8")
+    if result.get("repo") != full_name:
+        raise AssertionError(f"{slug}: result repository identity mismatch")
+    verdict = result.get("verdict", {})
+    status = verdict.get("verdict")
+    must_met, must_total = verdict.get("must_met"), verdict.get("must_total")
+    if not isinstance(status, str) or not isinstance(must_met, int) or not isinstance(must_total, int):
+        raise AssertionError(f"{slug}: malformed verdict")
+    if status not in report or f"{must_met} of {must_total}" not in report:
+        raise AssertionError(f"{slug}: report and result.json disagree")
+    message = badge.get("message", "")
+    if status.lower() not in message.lower() or f"MUST {must_met}/{must_total}" not in message:
+        raise AssertionError(f"{slug}: badge.json and result.json disagree")
+    if message not in svg or full_name not in report:
+        raise AssertionError(f"{slug}: SVG/report identity or badge mismatch")
 
 
 def main() -> int:
-    with tempfile.TemporaryDirectory(prefix="gds-dtx-conformance-") as tmp:
-        temp = pathlib.Path(tmp)
-        catalogue = temp / "catalogue"
-        checkout(CATALOGUE, CATALOGUE_SHA, catalogue)
-        checker = catalogue / "tools" / "conformance.py"
-        if not checker.is_file():
-            raise RuntimeError("Pinned catalogue commit does not contain tools/conformance.py")
+    evidence_root = ROOT / "docs" / "portfolio" / "conformance"
+    before = tree_digest(evidence_root)
+    artifact_root = ROOT / ".cddo-conformance-artifacts"
+    if artifact_root.exists():
+        raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
+    artifact_root.mkdir()
 
-        self_test = run([sys.executable, "-I", str(checker), "--self-test"])
-        print(self_test, end="")
+    try:
+        with tempfile.TemporaryDirectory(prefix="gds-dtx-conformance-") as tmp:
+            temp = pathlib.Path(tmp)
+            catalogue = temp / "catalogue"
+            checkout(CATALOGUE, CATALOGUE_SHA, catalogue)
+            checker = catalogue / "tools" / "conformance.py"
+            if not checker.is_file():
+                raise RuntimeError("Pinned catalogue commit lacks tools/conformance.py")
+            print(run([sys.executable, "-I", str(checker), "--self-test"]), end="")
 
-        for slug, (full_name, sha) in TARGETS.items():
-            source = temp / slug
-            checkout(f"https://github.com/{full_name}.git", sha, source)
-            meta_path = ROOT / "docs" / "portfolio" / "conformance" / slug / "meta.json"
-            expected_path = ROOT / "docs" / "portfolio" / "conformance" / slug / "result.json"
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            expected = json.loads(expected_path.read_text(encoding="utf-8"))
+            for slug, (full_name, sha) in TARGETS.items():
+                evidence = evidence_root / slug
+                meta_path = evidence / "meta.json"
+                expected_path = evidence / "result.json"
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                if meta.get("full_name") != full_name:
+                    raise AssertionError(f"{slug}: metadata repository identity mismatch")
+                expected = json.loads(expected_path.read_text(encoding="utf-8"))
+                if expected.get("repo") != full_name or expected.get("source_head_sha") != sha:
+                    raise AssertionError(f"{slug}: committed evidence identity/SHA mismatch")
 
-            output = run([
-                sys.executable, "-I", str(checker), str(source),
-                "--meta", str(meta_path), "--write"
-            ], allowed_codes=(0, 1))
-            print(output, end="")
+                source = temp / slug
+                checkout(f"https://github.com/{full_name}.git", sha, source)
+                output = run([
+                    sys.executable, "-I", str(checker), str(source),
+                    "--meta", str(meta_path), "--write"
+                ], allowed_codes=(0, 1))
+                print(output, end="")
 
-            generated_dir = source / "docs" / "conformance"
-            canonical_output = ROOT / "docs" / "portfolio" / "conformance" / slug / "canonical-output"
-            canonical_output.mkdir(parents=True, exist_ok=True)
-            for filename in ("report.md", "result.json", "badge.svg", "badge.json"):
-                shutil.copyfile(generated_dir / filename, canonical_output / filename)
+                generated_dir = source / "docs" / "conformance"
+                validate_consistency(slug, full_name, generated_dir)
+                for filename in OUTPUTS:
+                    generated = generated_dir / filename
+                    committed = evidence / filename
+                    if not generated.is_file() or not committed.is_file():
+                        raise AssertionError(f"{slug}: missing output {filename}")
+                    if generated.read_bytes() != committed.read_bytes():
+                        raise AssertionError(f"{slug}: canonical output differs: {filename}")
 
-            generated = json.loads((generated_dir / "result.json").read_text(encoding="utf-8"))
-            if generated["repo"] != full_name:
-                raise AssertionError(f"{slug}: generated repository name mismatch")
-            if generated["checks"] != expected["checks"]:
-                for check in sorted(set(generated["checks"]) | set(expected["checks"])):
-                    if generated["checks"].get(check) != expected["checks"].get(check):
-                        print(f"MISMATCH {slug} {check}: generated={generated['checks'].get(check)!r}; committed={expected['checks'].get(check)!r}")
-                raise AssertionError(f"{slug}: check results differ from committed evidence")
-            if generated["verdict"] != expected["verdict"]:
-                raise AssertionError(f"{slug}: verdict differs: {generated['verdict']} != {expected['verdict']}")
-            if meta["full_name"] != full_name:
-                raise AssertionError(f"{slug}: metadata repository name mismatch")
-            print(f"PASS replay comparison: {full_name} at {sha}; {len(generated['checks'])} checks; {generated['verdict']['verdict']}")
+                target = artifact_root / slug
+                target.mkdir()
+                for filename in OUTPUTS:
+                    shutil.copyfile(generated_dir / filename, target / filename)
+                print(f"PASS {full_name}@{sha}: identity, four outputs and cross-artifact consistency")
 
-    print("PASS all three pinned source snapshots match the committed checker-equivalent reports")
-    return 0
+        if tree_digest(evidence_root) != before:
+            raise AssertionError("committed conformance evidence tree changed during replay")
+        print("PASS all three pinned snapshots; committed evidence tree unchanged")
+        return 0
+    except Exception:
+        shutil.rmtree(artifact_root, ignore_errors=True)
+        raise
 
 
 if __name__ == "__main__":
