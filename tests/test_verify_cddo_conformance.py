@@ -25,7 +25,7 @@ class ReplayIntegrityTests(unittest.TestCase):
             '<svg aria-label="not ready · MUST 2/3">not ready · MUST 2/3</svg>',
             encoding="utf-8")
         (root / "report.md").write_text(
-            "# co-cddo/example\nNOT READY — 2 of 3 applicable MUST checks met",
+            "# co-cddo/example\nNOT READY — 2 of 3 applicable MUST checks met\n| SC-01 | MUST | README | PASS | README.md |",
             encoding="utf-8")
 
     def test_evidence_tree_digest_is_stable_and_detects_mutation(self):
