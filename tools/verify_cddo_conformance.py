@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
 CATALOGUE_SHA = "229057ee48f9c7485b7fae49d01438dce3d7cebb"
-CANDIDATE_CATALOGUE_SHA = "17c948a39d9b8e9d62e4c42527417ea2a4f9dc71"
+CANDIDATE_CATALOGUE_SHA = "32eae122683a19a1970245d87285199d415955c0"
 TARGETS = {
     "mog-navigator": ("co-cddo/MoG-Navigator", "fefdc8e98d2f7e58e95483f505dc1046bec6482e"),
     "ocdo-data-foundations": ("co-cddo/ocdo-data-foundations", "39a05f88e554884a9ab6a1975d26114f6e93c3e4"),
