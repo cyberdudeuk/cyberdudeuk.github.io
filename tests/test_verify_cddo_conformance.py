@@ -17,7 +17,7 @@ SPEC.loader.exec_module(MODULE)
 class ReplayIntegrityTests(unittest.TestCase):
     def make_outputs(self, root: pathlib.Path) -> None:
         (root / "result.json").write_text(
-            '{"repo":"co-cddo/example","verdict":{"verdict":"NOT READY","must_met":2,"must_total":3}}',
+            '{"repo":"co-cddo/example","checks":{"SC-01":["PASS","README.md"]},"verdict":{"verdict":"NOT READY","must_met":2,"must_total":3}}',
             encoding="utf-8")
         (root / "badge.json").write_text(
             '{"message":"not ready · MUST 2/3"}', encoding="utf-8")
@@ -43,7 +43,7 @@ class ReplayIntegrityTests(unittest.TestCase):
             self.make_outputs(root)
             MODULE.validate_consistency("example", "co-cddo/example", root)
             cases = {
-                "report.md": ("NOT READY", "READY"),
+                "report.md": ("| PASS |", "| FAIL |"),
                 "badge.json": ("not ready · MUST 2/3", "ready · MUST 2/3"),
                 "badge.svg": ("not ready · MUST 2/3", "ready · MUST 2/3"),
                 "result.json": ('"co-cddo/example"', '"co-cddo/other"'),
