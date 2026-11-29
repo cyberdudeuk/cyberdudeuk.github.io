@@ -1,5 +1,10 @@
 # Changelog
 
+## 29 November 2026: maintainers note
+
+- New `MAINTAINERS.md`: one maintainer by design, with AI-assisted upkeep through pull requests, and what happens if
+  the maintainer is unavailable. The README links to it.
+
 ## 24 November 2026: Public Sector Tech Hub joins the launchpad
 
 - New project under Finding and reusing code, next to the GitHub Repos Asset Catalogue and the Legacy Technology

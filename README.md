@@ -106,3 +106,7 @@ can read it.
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) |
 | Citation | [CITATION.cff](CITATION.cff) |
+
+## Maintainers
+
+One maintainer by design, with AI-assisted upkeep. See [MAINTAINERS.md](MAINTAINERS.md) for how it is kept up and what happens if the maintainer is unavailable.

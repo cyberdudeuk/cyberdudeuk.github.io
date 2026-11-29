@@ -1,0 +1,6 @@
+{
+ "schemaVersion": 1,
+ "label": "gds-dtx readiness",
+ "message": "not ready \u00b7 MUST 5/10",
+ "color": "d4351c"
+}
