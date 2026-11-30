@@ -88,7 +88,7 @@ class ReplayIntegrityTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, "checkout SHA mismatch"):
                     MODULE.checkout("https://example.invalid/repo.git", "a" * 40, destination)
 
-    def test_custom_output_root_is_created_inside_repo(self:
+    def test_custom_output_root_is_created_inside_repo(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             with patch.object(MODULE, "ROOT", root):
