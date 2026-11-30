@@ -18,3 +18,8 @@ Each repository folder contains the 25-check Markdown report, checker-shaped res
 **Execution:** the canonical checker self-test and `--write` passed in [workflow run #46160267470](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46160267470) against full temporary clones pinned to the three source commits. All 25 checks and verdicts matched the committed JSON for all three repositories. The four canonical outputs per repository were uploaded as artifact `cddo-conformance-canonical-output` (artifact ID `15269515207`). Source branch creation was denied with HTTP 403, so the canonical files are not yet committed into the source repositories. No source repository was changed.
 
 **Scope:** exactly the three repositories named above. No other `co-cddo` repository is included.
+
+
+## Latest validation (30 November 2026)
+
+The catalogue conformance remediation is now merged and its latest main-branch build passes C-DIST-01 through C-DIST-05. The canonical/candidate replay still needs a current candidate pin and PR-triggered workflow; see [the validation update](replay-validation-update-2026-11-30.md) and the separate [replay-integrity gate](checker-independent-audit-2026-11-28.md).
