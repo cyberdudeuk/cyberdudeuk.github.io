@@ -8,6 +8,7 @@ generated files.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import pathlib
@@ -130,15 +131,31 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             continue
 
 
+def resolve_artifact_root(candidate: bool, output_dir: pathlib.Path | None) -> pathlib.Path:
+    """Resolve an isolated replay output directory without touching committed evidence."""
+    if output_dir is None:
+        root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
+    else:
+        root = pathlib.Path(output_dir)
+        if not root.is_absolute():
+            root = ROOT / root
+    evidence_root = (ROOT / "docs" / "portfolio" / "conformance").resolve()
+    resolved = root.resolve()
+    if resolved == evidence_root or evidence_root in resolved.parents:
+        raise ValueError("replay output directory must not be inside committed conformance evidence")
+    return resolved
+
+
 def main() -> int:
-    candidate = "--candidate" in sys.argv[1:]
-    unknown = [arg for arg in sys.argv[1:] if arg != "--candidate"]
-    if unknown:
-        raise SystemExit(f"unknown arguments: {unknown}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="store_true", help="use the pinned candidate checker")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="isolated output directory (default: fixed replay output path)")
+    args = parser.parse_args()
+    candidate = args.candidate
     checker_sha = CANDIDATE_CATALOGUE_SHA if candidate else CATALOGUE_SHA
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
+    artifact_root = resolve_artifact_root(candidate, args.output_dir)
     if artifact_root.exists():
         raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
     artifact_root.mkdir()
