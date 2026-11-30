@@ -23,3 +23,16 @@ Each repository folder contains the 25-check Markdown report, checker-shaped res
 ## Latest validation (30 November 2026)
 
 The catalogue conformance remediation is now merged and its latest main-branch build passes C-DIST-01 through C-DIST-05. The canonical/candidate replay candidate pin and PR trigger have been corrected, but the first PR run exposed a collision with committed output directories. The isolated-output correction is in draft PR #74 and must pass a fresh replay before review; see [the validation update](replay-validation-update-2026-11-30.md) and the separate [replay-integrity gate](checker-independent-audit-2026-11-28.md).
+
+
+## Current candidate replay (30 November 2026)
+
+The final merged catalogue checker `a8a5821dca0be75dcb0426780e5872c57814e6f1` has been replayed independently against all three pinned source snapshots. [Workflow run #65](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442) passed canonical and candidate modes. The 27-file [artifact](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442/artifacts/15369082536) contains all reports, results, badges and candidate provenance. An independent ZIP audit checked all six report/result/badge sets and exact candidate provenance.
+
+| Repository | Canonical baseline | Current checker candidate | Candidate MUST failures | Candidate MANUAL | Candidate SHOULD |
+| --- | --- | --- | --- | --- | --- |
+| `co-cddo/MoG-Navigator` | NOT READY 7/10 | NOT READY 6/10 | SC-03, SC-04 | SC-05, GA-04 | 1/10 |
+| `co-cddo/ocdo-data-foundations` | NOT READY 5/10 | NOT READY 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | 2/10 |
+| `co-cddo/ukgov-metadata-exchange-model` | NOT READY 4/10 | NOT READY 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | 3/11 |
+
+The candidate is more conservative than the frozen canonical checker: unknown third-party-impact and permissions evidence is MANUAL rather than treated optimistically as a failure/pass. Candidate results are evidence for review; the frozen canonical reports are not replaced until the checker-version change is accepted.
