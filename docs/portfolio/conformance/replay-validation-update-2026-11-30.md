@@ -25,3 +25,10 @@ The three source repositories' current main heads still match the pinned assessm
 Current repository metadata confirms admin access only for MoG-Navigator; the connected identity has push but not admin on OCDO Data Foundations and UK Gov Metadata Exchange Model. Current direct access checks for `gds-dtx/data-asset-management-hub` and the three proposed destination names returned 404, so receiving-side organisation/repository authority is **UNVERIFIED**. This contradicts a prior observation of hub admin access; it is not safe to assume that authority remains available until a successful current check resolves it.
 
 No source repository has been changed, transferred, recreated, or cut over. This work is limited to public code, evidence and CI.
+
+## Replay CI defect found and corrected
+
+The first PR-triggered run, [CDDO conformance replay #60](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46398671420), failed immediately before cloning any source. The canonical output path `cddo-conformance-artifacts/` already exists as tracked evidence, and the verifier correctly refused to overwrite it. The script therefore needs a configurable, isolated output directory for CI, while retaining the refusal to overwrite any existing output. This fix adds `--output-dir`; the workflow writes both canonical and candidate outputs under the runner's temporary directory, then uploads them. A regression test verifies the output directories remain outside the committed evidence tree and checks the PR trigger.
+
+
+**Status:** PR #74 remains draft. The replay failure is understood; a fresh run after this correction must complete both canonical and candidate replays before the PR can be considered ready.
