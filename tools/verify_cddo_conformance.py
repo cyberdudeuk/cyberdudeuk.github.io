@@ -8,6 +8,7 @@ generated files.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import pathlib
@@ -129,18 +130,35 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             continue
 
 
+def create_artifact_root(output_dir: str | None, candidate: bool) -> pathlib.Path:
+    """Create a fresh output directory safely inside the repository root."""
+    if output_dir is None:
+        relative = pathlib.Path(
+            "cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts"
+        )
+    else:
+        relative = pathlib.Path(output_dir)
+        if not output_dir or relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("output directory must be a non-empty relative path without parent traversal")
+    artifact_root = ROOT / relative
+    if not artifact_root.resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError("output directory must remain inside the repository root")
+    if artifact_root.exists():
+        raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
+    artifact_root.mkdir(parents=True)
+    return artifact_root
+
+
 def main() -> int:
-    candidate = "--candidate" in sys.argv[1:]
-    unknown = [arg for arg in sys.argv[1:] if arg != "--candidate"]
-    if unknown:
-        raise SystemExit(f"unknown arguments: {unknown}")
+    parser = argparse.ArgumentParser(description="Replay canonical and isolated candidate conformance evidence.")
+    parser.add_argument("--candidate", action="store_true", help="Use the proposed checker and isolate its outputs.")
+    parser.add_argument("--output-dir", help="Fresh, repository-relative output directory (defaults to the legacy fixed path).")
+    args = parser.parse_args()
+    candidate = args.candidate
     checker_sha = CANDIDATE_CATALOGUE_SHA if candidate else CATALOGUE_SHA
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
-    if artifact_root.exists():
-        raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
-    artifact_root.mkdir()
+    artifact_root = create_artifact_root(args.output_dir, candidate)
 
     try:
         with tempfile.TemporaryDirectory(prefix="gds-dtx-conformance-") as tmp:
