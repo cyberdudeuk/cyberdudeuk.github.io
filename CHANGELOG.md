@@ -1,5 +1,11 @@
 # Changelog
 
+## 30 November 2026: Mastodon and Substack profiles linked
+
+- The About panel and every note page now link to the new Mastodon and Substack profiles with rel="me", so Mastodon can verify the link, and both are named in schema.org sameAs.
+- The profile host allowlist gains exactly mastodon.social and cyberdudeuk.substack.com. The L24 test now also refuses another Substack and a lookalike Mastodon host, and it fails if the check is loosened to match by suffix.
+- Defect found and fixed: none.
+
 ## 30 November 2026: OpenUK Awards call for users and contributors listed in Notes
 
 - Notes lists "Looking for users and contributors: three open public-good projects, aiming for the OpenUK Awards", first published on DEV, with OpenGovernment UK, the GitHub Repos Asset Catalogue and the Public Sector Data Quality Commons shown in action.

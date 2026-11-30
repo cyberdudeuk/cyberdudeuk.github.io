@@ -25,6 +25,14 @@
     {
       "name": "Zenodo community",
       "url": "https://zenodo.org/communities/public-good-works"
+    },
+    {
+      "name": "Mastodon",
+      "url": "https://mastodon.social/@cyberdudeuk"
+    },
+    {
+      "name": "Substack",
+      "url": "https://cyberdudeuk.substack.com/"
     }
   ],
   "board": {
