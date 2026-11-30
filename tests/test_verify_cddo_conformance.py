@@ -111,7 +111,7 @@ class ReplayIntegrityTests(unittest.TestCase):
     def test_replay_workflow_runs_on_pull_requests_to_main(self):
         workflow = (MODULE.ROOT / ".github" / "workflows" / "cddo-conformance-replay.yml").read_text(encoding="utf-8")
         self.assertIn("pull_request:", workflow)
-        self.assertIn("branches:\\n      - main", workflow)
+        self.assertIn("branches:\n      - main", workflow)
         self.assertIn("runner.temp", workflow)
 
 
