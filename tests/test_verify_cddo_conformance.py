@@ -88,6 +88,33 @@ class ReplayIntegrityTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, "checkout SHA mismatch"):
                     MODULE.checkout("https://example.invalid/repo.git", "a" * 40, destination)
 
+    def test_candidate_checker_pin_tracks_final_merged_catalogue_pr46(self):
+        self.assertEqual(
+            MODULE.CANDIDATE_CATALOGUE_SHA,
+            "a8a5821dca0be75dcb0426780e5872c57814e6f1",
+        )
+        self.assertEqual(len(MODULE.CANDIDATE_CATALOGUE_SHA), 40)
+        self.assertNotEqual(MODULE.CANDIDATE_CATALOGUE_SHA, MODULE.CATALOGUE_SHA)
+
+
+    def test_explicit_output_dir_is_separate_and_outside_committed_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            canonical = MODULE.resolve_artifact_root(False, pathlib.Path(tmp) / "canonical")
+            candidate = MODULE.resolve_artifact_root(True, pathlib.Path(tmp) / "candidate")
+            evidence = (MODULE.ROOT / "docs" / "portfolio" / "conformance").resolve()
+            self.assertNotEqual(canonical, candidate)
+            self.assertFalse(evidence == canonical or evidence in canonical.parents)
+            self.assertFalse(evidence == candidate or evidence in candidate.parents)
+            with self.assertRaises(ValueError):
+                MODULE.resolve_artifact_root(False, evidence / "generated")
+
+    def test_replay_workflow_runs_on_pull_requests_to_main(self):
+        workflow = (MODULE.ROOT / ".github" / "workflows" / "cddo-conformance-replay.yml").read_text(encoding="utf-8")
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("branches:\n      - main", workflow)
+        self.assertIn("runner.temp", workflow)
+
+
 
 if __name__ == "__main__":
     unittest.main()

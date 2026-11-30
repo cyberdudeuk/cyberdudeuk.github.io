@@ -170,3 +170,16 @@ The same 25-check framework used in the user's `cyberdudeuk` portfolio is applie
 The canonical `python3 -I tools/conformance.py --self-test` and `--write` commands have now passed in [workflow run #46160267470](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46160267470), using full temporary clones pinned to the source commits and the recorded `meta.json` inputs. All three 25-check result sets matched. The four canonical output files per repository were uploaded as artifact `cddo-conformance-canonical-output` (ID `15269515207`). The connector still denied source branch creation with HTTP 403, so the canonical `docs/conformance/` files must still be committed through authorised source-side PRs.
 
 The conformance baseline is an additional readiness gate, not permission to change licences, standards, production workflows or repository settings without the appropriate owner review. GDS-DTX-specific DX checks are advisory and do not determine the verdict. Re-run the checker after remediation and again after transfer.
+
+
+### 7.1 Current candidate conformance replay (30 November 2026)
+
+The final merged checker from catalogue PR #46 was replayed successfully against all three pinned source snapshots in [run #65](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442). The 27-file [artifact](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442/artifacts/15369082536) was independently audited; report/result/badge consistency and candidate provenance matched.
+
+| Repository | Candidate MUST | Candidate FAIL | Candidate MANUAL | Status |
+|---|---:|---|---|---|
+| `co-cddo/MoG-Navigator` | 6/10 | SC-03, SC-04 | SC-05, GA-04 | NOT READY |
+| `co-cddo/ocdo-data-foundations` | 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | NOT READY |
+| `co-cddo/ukgov-metadata-exchange-model` | 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | NOT READY |
+
+The current candidate is more conservative than the canonical checker: uncertain evidence is MANUAL, not an assumed FAIL/PASS. It is not yet adopted as the canonical report set. Source-side branch creation for UK MEM was denied (HTTP 403) despite push permission, so the workflow-security remediation remains a review proposal only. Destination organisation/repository access is UNVERIFIED (current direct checks return 404). The migration gates remain closed.

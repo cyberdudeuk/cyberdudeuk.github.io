@@ -8,6 +8,7 @@ generated files.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import pathlib
@@ -20,7 +21,8 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
 CATALOGUE_SHA = "229057ee48f9c7485b7fae49d01438dce3d7cebb"
-CANDIDATE_CATALOGUE_SHA = "6381ea0da77a52cdd281e8e17b0e8d70a5faff2d"
+# Final merged head of catalogue PR #46, including the C-SAN-01 and C-DIST-05 fixes.
+CANDIDATE_CATALOGUE_SHA = "a8a5821dca0be75dcb0426780e5872c57814e6f1"
 TARGETS = {
     "mog-navigator": ("co-cddo/MoG-Navigator", "fefdc8e98d2f7e58e95483f505dc1046bec6482e"),
     "ocdo-data-foundations": ("co-cddo/ocdo-data-foundations", "39a05f88e554884a9ab6a1975d26114f6e93c3e4"),
@@ -129,15 +131,31 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             continue
 
 
+def resolve_artifact_root(candidate: bool, output_dir: pathlib.Path | None) -> pathlib.Path:
+    """Resolve an isolated replay output directory without touching committed evidence."""
+    if output_dir is None:
+        root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
+    else:
+        root = pathlib.Path(output_dir)
+        if not root.is_absolute():
+            root = ROOT / root
+    evidence_root = (ROOT / "docs" / "portfolio" / "conformance").resolve()
+    resolved = root.resolve()
+    if resolved == evidence_root or evidence_root in resolved.parents:
+        raise ValueError("replay output directory must not be inside committed conformance evidence")
+    return resolved
+
+
 def main() -> int:
-    candidate = "--candidate" in sys.argv[1:]
-    unknown = [arg for arg in sys.argv[1:] if arg != "--candidate"]
-    if unknown:
-        raise SystemExit(f"unknown arguments: {unknown}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="store_true", help="use the pinned candidate checker")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="isolated output directory (default: fixed replay output path)")
+    args = parser.parse_args()
+    candidate = args.candidate
     checker_sha = CANDIDATE_CATALOGUE_SHA if candidate else CATALOGUE_SHA
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = ROOT / ("cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts")
+    artifact_root = resolve_artifact_root(candidate, args.output_dir)
     if artifact_root.exists():
         raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
     artifact_root.mkdir()
