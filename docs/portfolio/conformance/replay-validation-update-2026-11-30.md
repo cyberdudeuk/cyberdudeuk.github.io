@@ -32,3 +32,16 @@ The first PR-triggered run, [CDDO conformance replay #60](https://github.com/cyb
 
 
 **Status:** PR #74 remains draft. The replay failure is understood; a fresh run after this correction must complete both canonical and candidate replays before the PR can be considered ready.
+
+## Candidate replay results and independent artifact audit
+
+[Workflow run #65](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442) completed successfully in canonical and candidate mode. [Artifact 15369082536](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442/artifacts/15369082536) contains 27 files: 12 canonical files and 15 candidate files (including provenance).
+
+| Repository | Canonical MUST | Candidate MUST | Candidate FAIL | Candidate MANUAL | Candidate SHOULD |
+|---|---:|---:|---|---|---:|
+| MoG-Navigator | 7/10 | 6/10 | SC-03, SC-04 | SC-05, GA-04 | 1/10 |
+| OCDO Data Foundations | 5/10 | 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | 2/10 |
+| UK Gov Metadata Exchange Model | 4/10 | 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | 3/11 |
+
+Independent artifact validation checked each report's repository/verdict/MUST count and every check-status row against its JSON, each badge JSON message against the verdict/count, each SVG text against the badge, and the candidate source/checker/assessment provenance. All six sets and all three candidate provenance records matched. Candidate results remain review evidence; the existing committed canonical reports are still pinned to the older checker until adoption is approved.
+
