@@ -22,4 +22,4 @@ Each repository folder contains the 25-check Markdown report, checker-shaped res
 
 ## Latest validation (30 November 2026)
 
-The catalogue conformance remediation is now merged and its latest main-branch build passes C-DIST-01 through C-DIST-05. The canonical/candidate replay still needs a current candidate pin and PR-triggered workflow; see [the validation update](replay-validation-update-2026-11-30.md) and the separate [replay-integrity gate](checker-independent-audit-2026-11-28.md).
+The catalogue conformance remediation is now merged and its latest main-branch build passes C-DIST-01 through C-DIST-05. The canonical/candidate replay candidate pin and PR trigger have been corrected, but the first PR run exposed a collision with committed output directories. The isolated-output correction is in draft PR #74 and must pass a fresh replay before review; see [the validation update](replay-validation-update-2026-11-30.md) and the separate [replay-integrity gate](checker-independent-audit-2026-11-28.md).
