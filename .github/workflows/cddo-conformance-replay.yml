@@ -3,7 +3,24 @@ name: CDDO conformance replay
 on:
   push:
     branches:
+      - main
       - "docs/portfolio-architecture-consolidation-plan"
+    paths:
+      - "tools/verify_cddo_conformance.py"
+      - "tests/test_verify_cddo_conformance.py"
+      - ".github/workflows/cddo-conformance-replay.yml"
+      - "docs/portfolio/conformance/**"
+      - "docs/portfolio/gds-dtx-three-repository-transfer-runbook.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/verify_cddo_conformance.py"
+      - "tests/test_verify_cddo_conformance.py"
+      - ".github/workflows/cddo-conformance-replay.yml"
+      - "docs/portfolio/conformance/**"
+      - "docs/portfolio/gds-dtx-three-repository-transfer-runbook.md"
+  workflow_dispatch:
 
 permissions:
   contents: read
