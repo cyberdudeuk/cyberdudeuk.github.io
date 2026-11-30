@@ -95,8 +95,10 @@ class Site(unittest.TestCase):
 
     def test_L25_summary_repeated_in_body(self):
         # D-27: the note page showed its summary, then the same sentence again as the first paragraph.
+        # D-45: pick the first note published here (with a body); the newest note may be listed from elsewhere.
         def repeat(d):
-            d['posts'][0]['body'].insert(0, {'p': d['posts'][0]['summary']})
+            n = next(x for x in d['posts'] if 'body' in x)
+            n['body'].insert(0, {'p': n['summary']})
         p = self.tmp / 'data' / 'posts.json'
         d = json.loads(p.read_text(encoding='utf-8'))
         repeat(d)
