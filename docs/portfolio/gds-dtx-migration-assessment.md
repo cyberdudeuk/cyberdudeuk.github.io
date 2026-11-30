@@ -175,3 +175,18 @@ Do not resolve licence failures by mechanically adding or changing licence terms
 ## 9C. Receiving-side access request reference
 
 GitHub search surfaced `gds-dtx/gds-dtx-github-users-tf#15`, titled **“Add cyberdudeuk”**, as a likely access-request PR relevant to the user's stated receiving-side rights. The current connection can see the search result but receives 404 when retrieving the PR or issue details, so its approval, merge state and permission effect cannot be verified. Do not treat the search result alone as proof of organisation membership or repository-admin authority. The user's intended receiving-owner role remains the plan assumption; effective rights must be verified through a working connection.
+
+
+## 9D. Current candidate conformance replay — 30 November 2026
+
+The final merged catalogue checker `a8a5821dca0be75dcb0426780e5872c57814e6f1` was replayed against the same exact source snapshots. [Run #65](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442) completed canonical and candidate modes successfully; [artifact 15369082536](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46399253442/artifacts/15369082536) was independently checked for report/result/badge consistency and provenance.
+
+| Repository | Canonical MUST | Candidate MUST | Candidate FAIL | Candidate MANUAL | Candidate SHOULD |
+|---|---:|---:|---|---|---:|
+| `co-cddo/MoG-Navigator` | 7/10 | 6/10 | SC-03, SC-04 | SC-05, GA-04 | 1/10 |
+| `co-cddo/ocdo-data-foundations` | 5/10 | 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | 2/10 |
+| `co-cddo/ukgov-metadata-exchange-model` | 4/10 | 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | 3/11 |
+
+The candidate reduces optimistic treatment of unknown evidence: SC-05 is MANUAL on all three, GA-04 is MANUAL on MoG-Navigator, GA-02 is MANUAL on OCDO Data Foundations and UK MEM, and SC-03 is MANUAL on UK MEM. These remain **NOT READY**. Candidate output is not yet the canonical report set; adopt the updated checker and regenerate the reports only after review.
+
+Current access recheck: source admin is confirmed for MoG-Navigator only; OCDO Data Foundations and UK MEM have push but not admin. Current direct reads for the GDS-DTX DAM hub and the three proposed destination names return 404; receiving-side rights are **UNVERIFIED**, despite a prior observation of hub admin access. Do not assume the earlier access is still available. No transfer/recreation/cutover has been attempted.
