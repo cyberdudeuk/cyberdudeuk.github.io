@@ -2,6 +2,23 @@
   "_note": "Notes about the work. A note with \"body\" is published here first (its own page plus feed.xml, which other sites import with a link back). A note with \"home\" was first published elsewhere and is only listed. Block types: p, h2, ul. Plain text only; no HTML. Links must be https to a known host (tools/notes.py).",
   "posts": [
     {
+      "id": "looking-for-users-and-contributors-openuk-awards",
+      "title": "Looking for users and contributors: three open public-good projects, aiming for the OpenUK Awards",
+      "date": "2026-11-30",
+      "summary": "OpenGovernment UK, the GitHub Repos Asset Catalogue and the Public Sector Data Quality Commons need users and contributors before I nominate them for the OpenUK Awards 2027.",
+      "tags": [
+        "opensource",
+        "opendata",
+        "govtech"
+      ],
+      "home": "https://dev.to/cyberdudeuk/looking-for-users-and-contributors-three-open-public-good-projects-aiming-for-the-openuk-awards-dk2",
+      "projects": [
+        "opengovernment-uk",
+        "github-repos-asset-catalogue",
+        "dq-commons"
+      ]
+    },
+    {
       "id": "one-home-for-my-open-work",
       "title": "One home for my open work, and where else to find it",
       "date": "2026-11-19",

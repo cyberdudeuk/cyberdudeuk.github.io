@@ -1,5 +1,10 @@
 # Changelog
 
+## 30 November 2026: OpenUK Awards call for users and contributors listed in Notes
+
+- Notes lists "Looking for users and contributors: three open public-good projects, aiming for the OpenUK Awards", first published on DEV, with OpenGovernment UK, the GitHub Repos Asset Catalogue and the Public Sector Data Quality Commons shown in action.
+- Defect found and fixed (D-45): the L25 test assumed the newest note has a body, so a note listed from elsewhere made it error. The test now picks the first note published here.
+
 ## 29 November 2026: maintainers note
 
 - New `MAINTAINERS.md`: one maintainer by design, with AI-assisted upkeep through pull requests, and what happens if
