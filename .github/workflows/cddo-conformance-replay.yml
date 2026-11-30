@@ -28,16 +28,16 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
 
       - name: Run checker self-test and replay all three repositories
-        run: python3 -I tools/verify_cddo_conformance.py
+        run: python3 -I tools/verify_cddo_conformance.py --output-dir "cddo-conformance-run/${{ github.run_id }}/canonical"
       - name: Generate isolated candidate assessments with the proposed checker
-        run: python3 -I tools/verify_cddo_conformance.py --candidate
+        run: python3 -I tools/verify_cddo_conformance.py --candidate --output-dir "cddo-conformance-run/${{ github.run_id }}/candidate"
 
       - name: Upload canonical and candidate checker outputs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cddo-conformance-canonical-and-candidate-output
           path: |
-            cddo-conformance-artifacts/*/
-            cddo-conformance-candidate/*/
+            cddo-conformance-run/${{ github.run_id }}/canonical/*/
+            cddo-conformance-run/${{ github.run_id }}/candidate/*/
           if-no-files-found: error
           retention-days: 30
