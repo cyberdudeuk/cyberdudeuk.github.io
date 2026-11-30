@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "docs/portfolio-architecture-consolidation-plan"
+      - "docs/portfolio-conformance-refresh"
 
 permissions:
   contents: read
