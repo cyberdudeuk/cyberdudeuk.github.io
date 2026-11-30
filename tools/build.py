@@ -247,7 +247,8 @@ def card(p, cats):
 </article>'''
 
 
-PROFILE_HOSTS = {'github.com', 'dev.to', 'orcid.org', 'www.linkedin.com', 'zenodo.org'}
+PROFILE_HOSTS = {'github.com', 'dev.to', 'orcid.org', 'www.linkedin.com', 'zenodo.org', 'mastodon.social',
+                 'cyberdudeuk.substack.com'}
 
 
 def profiles(owner):

@@ -138,7 +138,9 @@ class Site(unittest.TestCase):
 
     def test_L24_build_refuses_unsafe_profile_link(self):
         # Fail closed: only https links to known hosts reach the page.
-        for bad in ('javascript:alert(1)', 'http://dev.to/cyberdudeuk', 'https://evil.example/cyberdudeuk'):
+        # Exact hosts only: another Substack or a lookalike Mastodon host is refused (added with Mastodon and Substack).
+        for bad in ('javascript:alert(1)', 'http://dev.to/cyberdudeuk', 'https://evil.example/cyberdudeuk',
+                    'https://someone-else.substack.com/', 'https://mastodon.social.evil.example/@cyberdudeuk'):
             with self.assertRaises(SystemExit):
                 build.profiles({'profiles': [{'name': 'X', 'url': bad}]})
 
