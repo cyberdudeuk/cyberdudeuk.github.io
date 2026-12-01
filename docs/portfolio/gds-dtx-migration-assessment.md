@@ -210,3 +210,8 @@ Replay [#68](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/4
 Fresh permission checks confirm source admin/maintain/push only for MoG-Navigator. OCDO and UK MEM are push-only; UK MEM branch creation through the integration returned 403. Direct lookups for all three target names and gds-dtx/data-asset-management-hub returned 404, which cannot distinguish missing from restricted. Destination authority is UNVERIFIED. No transfer/recreation/cutover or source changes occurred.
 
 UK MEM's ten open Dependabot PRs have failing Build/Test and Docker CI, with CodeQL passing. Main-branch Docker and docs installs also fail at root-package installation. PR #99 deletes Docker CI without replacement, so it is MANUAL / NOT READY. Source PR body update returned 403. Details and proposed un-applied fixes are in the 1 December replay review. The public MoG handling concern remains for authorised review; restricted content was not accessed.
+
+
+## Candidate checker update — 1 December 2026
+
+Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
