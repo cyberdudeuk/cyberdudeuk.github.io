@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
 CATALOGUE_SHA = "229057ee48f9c7485b7fae49d01438dce3d7cebb"
 # Final merged head of catalogue PR #46, including the C-SAN-01 and C-DIST-05 fixes.
-CANDIDATE_CATALOGUE_SHA = "a8a5821dca0be75dcb0426780e5872c57814e6f1"
+CANDIDATE_CATALOGUE_SHA = "4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9"
 TARGETS = {
     "mog-navigator": ("co-cddo/MoG-Navigator", "fefdc8e98d2f7e58e95483f505dc1046bec6482e"),
     "ocdo-data-foundations": ("co-cddo/ocdo-data-foundations", "39a05f88e554884a9ab6a1975d26114f6e93c3e4"),
