@@ -190,3 +190,28 @@ The final merged catalogue checker `a8a5821dca0be75dcb0426780e5872c57814e6f1` wa
 The candidate reduces optimistic treatment of unknown evidence: SC-05 is MANUAL on all three, GA-04 is MANUAL on MoG-Navigator, GA-02 is MANUAL on OCDO Data Foundations and UK MEM, and SC-03 is MANUAL on UK MEM. These remain **NOT READY**. Candidate output is not yet the canonical report set; adopt the updated checker and regenerate the reports only after review.
 
 Current access recheck: source admin is confirmed for MoG-Navigator only; OCDO Data Foundations and UK MEM have push but not admin. Current direct reads for the GDS-DTX DAM hub and the three proposed destination names return 404; receiving-side rights are **UNVERIFIED**, despite a prior observation of hub admin access. Do not assume the earlier access is still available. No transfer/recreation/cutover has been attempted.
+
+
+## Fresh verification and migration gate — 1 December 2026
+
+The canonical/candidate replay [run #68](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46409783292) is now green against the three exact source snapshots. The candidate checker remains review-only: MoG-Navigator 6/10 MUST, OCDO Data Foundations 5/10 MUST, UK Gov Metadata Exchange Model 4/10 MUST; all three are **NOT READY**. Candidate failures/manual evidence and the run artifact are documented in [the 1 December replay review](conformance/replay-review-2026-12-01.md).
+
+Fresh API permission responses on 1 December confirm admin/maintain/push for MoG-Navigator only. OCDO and UK MEM report push true but admin/maintain false. Source branch creation on UK MEM via the connected integration returned HTTP 403. Direct lookups for all three intended destination repository names and gds-dtx/data-asset-management-hub returned 404; this does not distinguish non-existence from restricted access. Receiving authority is **UNVERIFIED**. No transfer, recreation, cutover, or source change occurred.
+
+UK MEM's ten open Dependabot PRs all have failing Build/Test and Docker Image CI runs; CodeQL passes. The Build/Test failures say gen-project command not found after installing from the refreshed lock. Docker failures attempt root installation and report that the package directory is missing. Main-branch Docker and documentation-install workflows are also failing. PR #99 removes the Docker build workflow without replacing it and is therefore **MANUAL / NOT READY**; the source PR description update was denied (HTTP 403). Detailed failure evidence and a proposed non-applied remediation are in the 1 December replay review.
+
+The public MoG handling-marking concern remains for authorised security/owner review only. No restricted companion content was accessed.
+
+
+## Fresh verification and migration gate — 1 December 2026
+
+Replay [#68](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46409783292) is green against the exact three source snapshots. Candidate results remain review-only: MoG 6/10, OCDO 5/10, UK MEM 4/10 MUST; all NOT READY. Detailed statuses are in [the 1 December review](conformance/replay-review-2026-12-01.md).
+
+Fresh permission checks confirm source admin/maintain/push only for MoG-Navigator. OCDO and UK MEM are push-only; UK MEM branch creation through the integration returned 403. Direct lookups for all three target names and gds-dtx/data-asset-management-hub returned 404, which cannot distinguish missing from restricted. Destination authority is UNVERIFIED. No transfer/recreation/cutover or source changes occurred.
+
+UK MEM's ten open Dependabot PRs have failing Build/Test and Docker CI, with CodeQL passing. Main-branch Docker and docs installs also fail at root-package installation. PR #99 deletes Docker CI without replacement, so it is MANUAL / NOT READY. Source PR body update returned 403. Details and proposed un-applied fixes are in the 1 December replay review. The public MoG handling concern remains for authorised review; restricted content was not accessed.
+
+
+## Candidate checker update — 1 December 2026
+
+Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
