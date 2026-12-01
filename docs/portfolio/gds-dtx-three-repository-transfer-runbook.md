@@ -201,3 +201,8 @@ The current candidate is more conservative than the canonical checker: uncertain
 - Three destination repo lookups and DAM hub lookup returned 404; existence/access cannot be distinguished. Destination authority UNVERIFIED.
 - UK MEM ten Dependabot PRs are CI-blocked. PR #99's Docker CI deletion is MANUAL/NOT READY; no replacement smoke test exists. Root-package install defects and proposed fixes are documented in the 1 December review, not applied.
 - No source branch, transfer, recreation, rename, cutover, merge or deployment. Source-admin, destination, owner/standards/consumer and post-transfer gates remain open.
+
+
+## Candidate checker update — 1 December 2026
+
+Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
