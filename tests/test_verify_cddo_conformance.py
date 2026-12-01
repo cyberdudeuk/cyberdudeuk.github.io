@@ -91,7 +91,7 @@ class ReplayIntegrityTests(unittest.TestCase):
     def test_candidate_checker_pin_tracks_merged_catalogue_pr53(self):
         self.assertEqual(
             MODULE.CANDIDATE_CATALOGUE_SHA,
-            "4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9",
+            "4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f",
         )
         self.assertEqual(len(MODULE.CANDIDATE_CATALOGUE_SHA), 40)
         self.assertNotEqual(MODULE.CANDIDATE_CATALOGUE_SHA, MODULE.CATALOGUE_SHA)
