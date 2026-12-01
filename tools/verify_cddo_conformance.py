@@ -21,7 +21,6 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = "https://github.com/cyberdudeuk/github-repos-asset-catalogue.git"
 CATALOGUE_SHA = "229057ee48f9c7485b7fae49d01438dce3d7cebb"
-CANDIDATE_CATALOGUE_SHA = "601cda0388aceccb2a0638c71d939a042e58f415"
 # Final merged head of catalogue PR #46, including the C-SAN-01 and C-DIST-05 fixes.
 CANDIDATE_CATALOGUE_SHA = "a8a5821dca0be75dcb0426780e5872c57814e6f1"
 TARGETS = {
@@ -132,29 +131,6 @@ def compare_outputs(slug: str, generated_dir: pathlib.Path, committed_dir: pathl
             continue
 
 
-def create_artifact_root(output_dir: str | None, candidate: bool) -> pathlib.Path:
-    """Create a fresh output directory safely inside the repository root."""
-    if output_dir is None:
-        relative = pathlib.Path(
-            "cddo-conformance-candidate" if candidate else "cddo-conformance-artifacts"
-        )
-    else:
-        relative = pathlib.Path(output_dir)
-        if not output_dir or relative.is_absolute() or ".." in relative.parts:
-            raise ValueError("output directory must be a non-empty relative path without parent traversal")
-    artifact_root = ROOT / relative
-    if not artifact_root.resolve().is_relative_to(ROOT.resolve()):
-        raise ValueError("output directory must remain inside the repository root")
-    if artifact_root.exists():
-        raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
-    artifact_root.mkdir(parents=True)
-    return artifact_root
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Replay canonical and isolated candidate conformance evidence.")
-    parser.add_argument("--candidate", action="store_true", help="Use the proposed checker and isolate its outputs.")
-    parser.add_argument("--output-dir", help="Fresh, repository-relative output directory (defaults to the legacy fixed path).")
 def resolve_artifact_root(candidate: bool, output_dir: pathlib.Path | None) -> pathlib.Path:
     """Resolve an isolated replay output directory without touching committed evidence."""
     if output_dir is None:
@@ -179,7 +155,6 @@ def main() -> int:
     checker_sha = CANDIDATE_CATALOGUE_SHA if candidate else CATALOGUE_SHA
     evidence_root = ROOT / "docs" / "portfolio" / "conformance"
     before = tree_digest(evidence_root)
-    artifact_root = create_artifact_root(args.output_dir, candidate)
     artifact_root = resolve_artifact_root(candidate, args.output_dir)
     if artifact_root.exists():
         raise RuntimeError(f"refusing to overwrite existing artefact directory: {artifact_root}")
