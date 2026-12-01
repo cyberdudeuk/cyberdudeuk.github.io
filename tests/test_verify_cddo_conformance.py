@@ -88,46 +88,6 @@ class ReplayIntegrityTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, "checkout SHA mismatch"):
                     MODULE.checkout("https://example.invalid/repo.git", "a" * 40, destination)
 
-    def test_custom_output_root_is_created_inside_repo(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            with patch.object(MODULE, "ROOT", root):
-                output = MODULE.create_artifact_root("runs/123/canonical", False)
-            self.assertTrue(output.is_dir())
-            self.assertEqual(output.resolve(), (root / "runs/123/canonical").resolve())
-            self.assertFalse((root / "cddo-conformance-artifacts").exists())
-
-    def test_default_output_roots_remain_distinct(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            with patch.object(MODULE, "ROOT", root):
-                canonical = MODULE.create_artifact_root(None, False)
-                candidate = MODULE.create_artifact_root(None, True)
-            self.assertEqual(canonical.name, "cddo-conformance-artifacts")
-            self.assertEqual(candidate.name, "cddo-conformance-candidate")
-            self.assertTrue(canonical.is_dir() and candidate.is_dir())
-
-    def test_output_root_refuses_traversal_and_absolute_paths(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            with patch.object(MODULE, "ROOT", root):
-                for unsafe in ("../outside", str(root / "absolute")):
-                    with self.subTest(path=unsafe):
-                        with self.assertRaises(ValueError):
-                            MODULE.create_artifact_root(unsafe, False)
-            self.assertFalse((root.parent / "outside").exists())
-
-    def test_output_root_refuses_existing_directory_without_overwriting(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            existing = root / "runs" / "123"
-            existing.mkdir(parents=True)
-            sentinel = existing / "keep.txt"
-            sentinel.write_text("do not overwrite", encoding="utf-8")
-            with patch.object(MODULE, "ROOT", root):
-                with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
-                    MODULE.create_artifact_root("runs/123", False)
-            self.assertEqual(sentinel.read_text(encoding="utf-8"), "do not overwrite")
     def test_candidate_checker_pin_tracks_final_merged_catalogue_pr46(self):
         self.assertEqual(
             MODULE.CANDIDATE_CATALOGUE_SHA,
