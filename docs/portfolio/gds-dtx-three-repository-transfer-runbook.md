@@ -192,3 +192,12 @@ The current candidate is more conservative than the canonical checker: uncertain
 - Receiving-side checks for the three target repo names and gds-dtx/data-asset-management-hub all returned 404. Existence/access cannot be distinguished; receiving authority is **UNVERIFIED**.
 - UK MEM's ten Dependabot PRs are CI-blocked. PR #99's deletion of Docker Image CI is **MANUAL / NOT READY** because the README still documents Docker use and no replacement smoke build exists. Existing main Docker/docs install failures are root-package installation defects; the proposed fixes are recorded in the 1 December replay review, not applied.
 - No source branch, transfer, recreation, rename, cutover, merge or deployment was performed. Migration remains gated by source-admin action, receiving permissions, owner/standards/consumer decisions and the transfer-day/post-transfer checks above.
+
+
+## Fresh execution gate — 1 December 2026
+
+- Candidate replay #68 PASS; MUST scores remain MoG 6/10, OCDO 5/10, UK MEM 4/10. All NOT READY. Do not replace canonical evidence until checker adoption is reviewed.
+- MoG source admin PASS; OCDO and UK MEM source admin blocked (push only). UK MEM branch creation returned 403.
+- Three destination repo lookups and DAM hub lookup returned 404; existence/access cannot be distinguished. Destination authority UNVERIFIED.
+- UK MEM ten Dependabot PRs are CI-blocked. PR #99's Docker CI deletion is MANUAL/NOT READY; no replacement smoke test exists. Root-package install defects and proposed fixes are documented in the 1 December review, not applied.
+- No source branch, transfer, recreation, rename, cutover, merge or deployment. Source-admin, destination, owner/standards/consumer and post-transfer gates remain open.
