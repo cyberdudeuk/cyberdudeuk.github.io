@@ -183,3 +183,12 @@ The final merged checker from catalogue PR #46 was replayed successfully against
 | `co-cddo/ukgov-metadata-exchange-model` | 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | NOT READY |
 
 The current candidate is more conservative than the canonical checker: uncertain evidence is MANUAL, not an assumed FAIL/PASS. It is not yet adopted as the canonical report set. Source-side branch creation for UK MEM was denied (HTTP 403) despite push permission, so the workflow-security remediation remains a review proposal only. Destination organisation/repository access is UNVERIFIED (current direct checks return 404). The migration gates remain closed.
+
+
+## Fresh execution gate — 1 December 2026
+
+- Candidate replay #68 is **PASS**; candidate MUST scores remain MoG 6/10, OCDO 5/10, UK MEM 4/10. All three are **NOT READY**. Do not replace frozen canonical evidence until the checker version is approved and the candidate outputs are reviewed.
+- Source permissions rechecked: MoG admin/maintain/push PASS; OCDO and UK MEM push PASS but admin/maintain false. UK MEM branch creation returned 403 through the integration.
+- Receiving-side checks for the three target repo names and gds-dtx/data-asset-management-hub all returned 404. Existence/access cannot be distinguished; receiving authority is **UNVERIFIED**.
+- UK MEM's ten Dependabot PRs are CI-blocked. PR #99's deletion of Docker Image CI is **MANUAL / NOT READY** because the README still documents Docker use and no replacement smoke build exists. Existing main Docker/docs install failures are root-package installation defects; the proposed fixes are recorded in the 1 December replay review, not applied.
+- No source branch, transfer, recreation, rename, cutover, merge or deployment was performed. Migration remains gated by source-admin action, receiving permissions, owner/standards/consumer decisions and the transfer-day/post-transfer checks above.
