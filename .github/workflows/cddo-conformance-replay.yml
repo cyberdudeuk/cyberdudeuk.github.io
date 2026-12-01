@@ -5,7 +5,6 @@ on:
     branches:
       - main
       - "docs/portfolio-architecture-consolidation-plan"
-      - "docs/portfolio-conformance-refresh"
     paths:
       - "tools/verify_cddo_conformance.py"
       - "tests/test_verify_cddo_conformance.py"
@@ -46,9 +45,6 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
 
       - name: Run checker self-test and replay all three repositories
-        run: python3 -I tools/verify_cddo_conformance.py --output-dir "cddo-conformance-run/${{ github.run_id }}/canonical"
-      - name: Generate isolated candidate assessments with the proposed checker
-        run: python3 -I tools/verify_cddo_conformance.py --candidate --output-dir "cddo-conformance-run/${{ github.run_id }}/candidate"
         run: python3 -I tools/verify_cddo_conformance.py --output-dir "${RUNNER_TEMP}/cddo-conformance-canonical"
       - name: Generate isolated candidate assessments with the proposed checker
         run: python3 -I tools/verify_cddo_conformance.py --candidate --output-dir "${RUNNER_TEMP}/cddo-conformance-candidate"
@@ -58,8 +54,6 @@ jobs:
         with:
           name: cddo-conformance-canonical-and-candidate-output
           path: |
-            cddo-conformance-run/${{ github.run_id }}/canonical/*/
-            cddo-conformance-run/${{ github.run_id }}/candidate/*/
             ${{ runner.temp }}/cddo-conformance-canonical/*/
             ${{ runner.temp }}/cddo-conformance-candidate/*/
           if-no-files-found: error
