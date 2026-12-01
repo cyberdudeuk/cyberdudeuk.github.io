@@ -201,3 +201,12 @@ Fresh API permission responses on 1 December confirm admin/maintain/push for MoG
 UK MEM's ten open Dependabot PRs all have failing Build/Test and Docker Image CI runs; CodeQL passes. The Build/Test failures say gen-project command not found after installing from the refreshed lock. Docker failures attempt root installation and report that the package directory is missing. Main-branch Docker and documentation-install workflows are also failing. PR #99 removes the Docker build workflow without replacing it and is therefore **MANUAL / NOT READY**; the source PR description update was denied (HTTP 403). Detailed failure evidence and a proposed non-applied remediation are in the 1 December replay review.
 
 The public MoG handling-marking concern remains for authorised security/owner review only. No restricted companion content was accessed.
+
+
+## Fresh verification and migration gate — 1 December 2026
+
+Replay [#68](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46409783292) is green against the exact three source snapshots. Candidate results remain review-only: MoG 6/10, OCDO 5/10, UK MEM 4/10 MUST; all NOT READY. Detailed statuses are in [the 1 December review](conformance/replay-review-2026-12-01.md).
+
+Fresh permission checks confirm source admin/maintain/push only for MoG-Navigator. OCDO and UK MEM are push-only; UK MEM branch creation through the integration returned 403. Direct lookups for all three target names and gds-dtx/data-asset-management-hub returned 404, which cannot distinguish missing from restricted. Destination authority is UNVERIFIED. No transfer/recreation/cutover or source changes occurred.
+
+UK MEM's ten open Dependabot PRs have failing Build/Test and Docker CI, with CodeQL passing. Main-branch Docker and docs installs also fail at root-package installation. PR #99 deletes Docker CI without replacement, so it is MANUAL / NOT READY. Source PR body update returned 403. Details and proposed un-applied fixes are in the 1 December replay review. The public MoG handling concern remains for authorised review; restricted content was not accessed.
