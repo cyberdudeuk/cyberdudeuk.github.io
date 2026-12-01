@@ -5,7 +5,7 @@
 
 The 28 November reports remain frozen canonical evidence. The replay runs canonical and remediated candidate checkers against exact pinned source snapshots. Candidate scores are review-only until checker adoption is formally reviewed.
 
-| Repository | Canonical MUST | Candidate MUST | Candidate FAIL | Candidate MANUAL | Candidate SHOULD |
+| Repository | Canonical MUST | Candidate MUST (PR46 checker) | Candidate FAIL | Candidate MANUAL | Candidate SHOULD |
 |---|---:|---:|---|---|---:|
 | MoG-Navigator | 7/10 | 6/10 | SC-03, SC-04 | SC-05, GA-04 | 1/10 |
 | OCDO Data Foundations | 5/10 | 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | 2/10 |
@@ -37,3 +37,8 @@ Replay verifies reproducibility and artifact consistency, not semantic correctne
 - UK MEM branch creation through the integration: **403 blocked**.
 - All three target repo lookups and the DAM hub lookup: **404**, existence/access UNVERIFIED.
 - No source changes, transfers, recreations, cutover or post-migration validation.
+
+
+## Candidate checker update — 1 December 2026
+
+Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
