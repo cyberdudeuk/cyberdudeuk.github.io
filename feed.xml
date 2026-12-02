@@ -5,8 +5,29 @@
  <link rel="self" type="application/atom+xml" href="https://cyberdudeuk.github.io/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://cyberdudeuk.github.io/#notes"/>
  <id>https://cyberdudeuk.github.io/feed.xml</id>
- <updated>2026-11-19T00:00:00Z</updated>
+ <updated>2026-12-02T00:00:00Z</updated>
  <author><name>cyberdudeuk</name><uri>https://cyberdudeuk.github.io/</uri></author>
+ <entry>
+  <title>From blueprints to builds: how I work, and a learning plan you can borrow</title>
+  <link rel="alternate" type="text/html" href="https://cyberdudeuk.github.io/notes/blueprints-to-builds.html"/>
+  <id>https://cyberdudeuk.github.io/notes/blueprints-to-builds.html</id>
+  <published>2026-12-02T00:00:00Z</published>
+  <updated>2026-12-02T00:00:00Z</updated>
+  <summary>I&#x27;ve written down how I work: an architect who builds, the hats I wear from defining a problem to embedding the change, and a 12-week learning plan anyone can copy into a development plan.</summary>
+  <content type="html">&lt;p&gt;Vision boards are easy to admire and hard to use. I want the things I design to work for other people and to last after I&amp;#x27;ve moved on, so I build them too.&lt;/p&gt;
+&lt;h2&gt;Why I wrote it down&lt;/h2&gt;
+&lt;p&gt;Architecture is my deepest skill, but on most projects the same person defines the problem, designs the answer, builds it, tests it, rolls it out and looks after it. A new page on the launchpad sets out those hats, stage by stage, and marks engineering as the one I&amp;#x27;m growing.&lt;/p&gt;
+&lt;h2&gt;How I build&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Reuse: look before you build. The GitHub Repos Asset Catalogue exists for this.&lt;/li&gt;&lt;li&gt;Recycle: when something works, turn it into a template others can start from.&lt;/li&gt;&lt;li&gt;Repurpose: build the shared part once and point it at new problems.&lt;/li&gt;&lt;li&gt;Keep it scalable, sustainable and verified: open standards, light running costs, and run it rather than just read it.&lt;/li&gt;&lt;li&gt;Keep it inclusive: plain English, accessible by default, and always a human route.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;A plan you can use&lt;/h2&gt;
+&lt;p&gt;Advent of Code ends this month. The page includes a 12-week plan for January to March with four tracks: reviewer, builder, data practitioner and AI-assisted builder. Each comes with a development objective you can copy straight into your plan. It&amp;#x27;s free, works in the browser and takes 15 to 30 minutes a day.&lt;/p&gt;
+&lt;p&gt;These are personal views and personal projects. None is an official government service, policy or endorsement.&lt;/p&gt;
+&lt;h2&gt;Links&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://cyberdudeuk.github.io/how-i-work/&quot;&gt;How I work: from blueprints to builds&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://cyberdudeuk.github.io/&quot;&gt;Public Good Works (launchpad)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/cyberdudeuk&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  <category term="opensource"/>
+  <category term="govtech"/>
+  <category term="career"/>
+  <category term="learning"/>
+ </entry>
  <entry>
   <title>One home for my open work, and where else to find it</title>
   <link rel="alternate" type="text/html" href="https://cyberdudeuk.github.io/notes/one-home-for-my-open-work.html"/>

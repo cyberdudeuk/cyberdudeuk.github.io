@@ -17,7 +17,7 @@ import notes  # noqa: E402
 import discover  # noqa: E402
 
 FILES = ['requirements.txt', 'index.html', '404.html', 'app.js', 'styles.css', 'README.md', 'LICENSE', 'CHANGELOG.md', 'ACCESSIBILITY.md', 'SECURITY.md',
-         'CONTRIBUTING.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', 'CITATION.cff', 'data', 'tools', '.github', 'docs', 'ops', 'fonts', 'og.jpg', 'notes', 'feed.xml']
+         'CONTRIBUTING.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', 'CITATION.cff', 'data', 'tools', '.github', 'docs', 'ops', 'fonts', 'og.jpg', 'notes', 'feed.xml', 'how-i-work']
 
 
 class Site(unittest.TestCase):
@@ -268,6 +268,26 @@ class Site(unittest.TestCase):
     def test_L16_third_party_css_url(self):
         self.edit('styles.css', 'url("fonts/space-grotesk-latin-wght.woff2")', 'url("https://example.com/font.woff2")')
         self.fails_with('L16')
+
+    def test_L30_owner_page_loads_third_party(self):
+        self.edit('how-i-work/index.html', '</head>', '<script src="https://example.com/x.js"></script></head>')
+        self.fails_with('L30')
+
+    def test_L30_owner_page_not_published(self):
+        self.edit('.github/workflows/pages.yml', ' how-i-work ', ' ')
+        self.fails_with('L30')
+
+    def test_L30_owner_page_missing(self):
+        shutil.rmtree(self.tmp / 'how-i-work')
+        self.fails_with('L30')
+
+    def test_L30_owner_page_not_in_about(self):
+        self.edit('index.html', '<a href="https://cyberdudeuk.github.io/how-i-work/">', '<a href="https://cyberdudeuk.github.io/">')
+        self.fails_with('L30')
+
+    def test_L30_build_refuses_offsite_owner_page(self):
+        with self.assertRaises(SystemExit):
+            build.owner_pages({'pages': [{'name': 'x', 'url': 'https://example.com/'}]})
 
     def test_L29_duplicate_defect_id(self):
         self.edit('docs/defect-register.md', '| D-41 |', '| D-31 |')

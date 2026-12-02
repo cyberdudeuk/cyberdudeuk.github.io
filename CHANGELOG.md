@@ -1,5 +1,21 @@
 # Changelog
 
+## 2 December 2026: How I work page, owner role and a new note
+
+- New owner page at [/how-i-work/](https://cyberdudeuk.github.io/how-i-work/): "From blueprints to builds". It covers the
+  architect-who-builds shape, the hats worn from defining a problem to embedding the change, six build-to-last
+  principles each linked to public work, and a 12-week learning plan with a copyable development objective. It uses
+  the self-hosted font only, loads nothing from a third party, honours the theme switch and passes axe at 1280, 390
+  and 320px in light and dark.
+- `data/owner.json` gains the owner's role ("Data architect who builds") and a `pages` list. The About panel links each
+  page; the build refuses a page that is not an https://cyberdudeuk.github.io/ address.
+- New note "From blueprints to builds: how I work, and a learning plan you can borrow", published here first and in
+  the feed, so DEV imports it with this site as the original.
+- `pages.yml` publishes `how-i-work/`. New check L30: every owner page exists, is linked from the About panel, is
+  published, is its own canonical, and loads nothing from a third party or shows an email address. Five tests prove
+  it fails when it should.
+- Defect found and fixed: none.
+
 ## 30 November 2026: Mastodon and Substack profiles linked
 
 - The About panel and every note page now link to the new Mastodon and Substack profiles with rel="me", so Mastodon can verify the link, and both are named in schema.org sameAs.
