@@ -49,6 +49,6 @@ Proposed fix (not applied): reconcile main-vs-extra declarations so LinkML CLI i
 Candidate conformance adoption and source remediation NOT READY; source admin for OCDO/UK MEM MANUAL; destination rights UNVERIFIED; standards owners, consumers, URLs MANUAL; transfer and post-transfer validation NOT STARTED; PR #99 and all ten Dependabot PRs NOT READY.
 
 
-## Candidate checker update — 1 December 2026
+## Superseding verification — 2 December 2026
 
-Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
+The “superseded pending the fresh replay” statement above is now resolved. [Replay #89](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46617848464) completed on 1 December using canonical checker `229057ee48f9c7485b7fae49d01438dce3d7cebb` and candidate checker `4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f`. Both self-tests, exact source identities, four-output presence and cross-artifact consistency passed. Candidate results remain review-only; all three repositories remain NOT READY. See [the consolidated 2 December review](replay-review-2026-12-02.md) for the current table, artifact digest, current main-branch CI and authority gates.

@@ -185,24 +185,41 @@ The final merged checker from catalogue PR #46 was replayed successfully against
 The current candidate is more conservative than the canonical checker: uncertain evidence is MANUAL, not an assumed FAIL/PASS. It is not yet adopted as the canonical report set. Source-side branch creation for UK MEM was denied (HTTP 403) despite push permission, so the workflow-security remediation remains a review proposal only. Destination organisation/repository access is UNVERIFIED (current direct checks return 404). The migration gates remain closed.
 
 
-## Fresh execution gate — 1 December 2026
+## Fresh execution gate — 2 December 2026
 
-- Candidate replay #68 is **PASS**; candidate MUST scores remain MoG 6/10, OCDO 5/10, UK MEM 4/10. All three are **NOT READY**. Do not replace frozen canonical evidence until the checker version is approved and the candidate outputs are reviewed.
-- Source permissions rechecked: MoG admin/maintain/push PASS; OCDO and UK MEM push PASS but admin/maintain false. UK MEM branch creation returned 403 through the integration.
-- Receiving-side checks for the three target repo names and gds-dtx/data-asset-management-hub all returned 404. Existence/access cannot be distinguished; receiving authority is **UNVERIFIED**.
-- UK MEM's ten Dependabot PRs are CI-blocked. PR #99's deletion of Docker Image CI is **MANUAL / NOT READY** because the README still documents Docker use and no replacement smoke build exists. Existing main Docker/docs install failures are root-package installation defects; the proposed fixes are recorded in the 1 December replay review, not applied.
-- No source branch, transfer, recreation, rename, cutover, merge or deployment was performed. Migration remains gated by source-admin action, receiving permissions, owner/standards/consumer decisions and the transfer-day/post-transfer checks above.
+### Latest conformance evidence
 
+[Replay #89](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46617848464) completed successfully on 1 December against the three pinned source snapshots. Canonical checker `229057ee48f9c7485b7fae49d01438dce3d7cebb`; candidate checker `4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f`. Both self-tests passed (11 deliberate breaks plus missing-evidence case); identity, four-output presence and cross-artifact consistency passed. [Artifact 15471786047](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46617848464/artifacts/15471786047), 27 files / 29,871 bytes, SHA-256 `76a191474955e1796699747e1e28a050ee8a29fcc5550b9aa410562b92ca37f9`, expires 31 December.
 
-## Fresh execution gate — 1 December 2026
+| Repository | Canonical MUST | Candidate MUST | Candidate FAIL | Candidate MANUAL | Candidate verdict |
+|---|---:|---:|---|---|---|
+| MoG-Navigator | 7/10 | 6/10 | SC-03, SC-04 | SC-05, GA-04 | **NOT READY** |
+| OCDO Data Foundations | 5/10 | 5/10 | SC-01, SC-03, SC-04 | SC-05, GA-02 | **NOT READY** |
+| UK Gov Metadata Exchange Model | 4/10 | 4/10 | SC-04, GA-01, GA-03 | SC-03, SC-05, GA-02 | **NOT READY** |
 
-- Candidate replay #68 PASS; MUST scores remain MoG 6/10, OCDO 5/10, UK MEM 4/10. All NOT READY. Do not replace canonical evidence until checker adoption is reviewed.
-- MoG source admin PASS; OCDO and UK MEM source admin blocked (push only). UK MEM branch creation returned 403.
-- Three destination repo lookups and DAM hub lookup returned 404; existence/access cannot be distinguished. Destination authority UNVERIFIED.
-- UK MEM ten Dependabot PRs are CI-blocked. PR #99's Docker CI deletion is MANUAL/NOT READY; no replacement smoke test exists. Root-package install defects and proposed fixes are documented in the 1 December review, not applied.
-- No source branch, transfer, recreation, rename, cutover, merge or deployment. Source-admin, destination, owner/standards/consumer and post-transfer gates remain open.
+Candidate reports remain review-only; frozen canonical reports have not been replaced. A successful replay is evidence that the assessment process ran correctly, not that the repositories passed their migration gates. Full detail is in [the 2 December replay review](conformance/replay-review-2026-12-02.md).
 
+### Fresh main-branch CI
 
-## Candidate checker update — 1 December 2026
+- Catalogue main `1e82792f6aebcce4694ca832139d4f06c8ca046e`: [build #633](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46761235996), [Documentation kit #232](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46761235872), and [CodeQL #323](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46761235884) **PASS**. C-DIST-01..05 all pass; C-DIST-05 matched 192 check lines; C-GIT-01 read 516 files; C-SAN-01 found zero in 515 files and caught 17/17 planted negatives.
+- Portfolio main `6b70339cb51f87144fb1d035111f904282d266bb`: [Checks #270](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46810340553), [Documentation kit #192](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46810340676), [CodeQL #273](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46810340573), and [Publish #69](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/46810340549) **PASS**.
 
-Replay #68 above used candidate checker PR46 head a8a5821dca0be75dcb0426780e5872c57814e6f1. Since then, GA-04 execution-path remediation PR #53 was merged at 4bccf9bd45ee6f248f9cc2e7df41a4cdca2cbe9f. The current catalogue main full build #46594392078 passed on a descendant commit, including the expanded 24-test GA-04 suite and C-DIST-01..05. This PR updates the candidate pin to the PR #53 merge commit and triggers a new replay. The prior candidate scores are historical for the earlier checker and are **superseded pending the fresh replay**.
+### Upstream UK MEM blockers
+
+Eleven PRs remain open: PR #99 plus Dependabot PRs #105, #104, #103, #101, #96, #95, #93, #92, #91 and #90. The ten dependency PRs remain unmerged and their previously recorded Build/Test and Docker CI failures have not been resolved. Latest retrieved runs for #93 and #96 still show Build/Test and Docker failures; CodeQL passed for #93. See [the 2 December review](conformance/replay-review-2026-12-02.md) for run links and evidence age.
+
+[PR #99](https://github.com/co-cddo/ukgov-metadata-exchange-model/pull/99) deletes the Docker image workflow without a replacement. Its Build/Test and CodeQL checks pass, but the Docker check is absent on that PR head. Base Docker/docs install failures are associated with root-package installation in a repository without a root package directory. **Do not treat deletion of the workflow as a fix.** Status: **MANUAL / NOT READY**.
+
+[Issue #100](https://github.com/co-cddo/ukgov-metadata-exchange-model/issues/100) remains open for strict YAML 1.2 parsing of the multiline `endpointURL` description. A block-scalar correction is proposed but not applied or validated upstream.
+
+### Current authority and hard stops
+
+- MoG-Navigator source admin/maintain/push: **PASS**.
+- OCDO and UK MEM source push: **PASS**; source admin/maintain: **UNVERIFIED / not available to this connection**.
+- Previous UK MEM branch creation attempt: HTTP 403; no source changes made.
+- All three GDS-DTX target repository lookups and the DAM hub lookup returned 404. Missing versus restricted cannot be distinguished. Receiving authority: **UNVERIFIED**.
+- Public MoG handling-marking concern: **MANUAL** authorised owner/security review. Restricted companion material was not accessed.
+- Candidate conformance: all three **NOT READY**.
+- Transfer, recreation, rename, visibility changes, cutover and post-transfer validation: **NOT STARTED**.
+
+The hard stops in sections 1–6 continue to apply. No migration action is authorised or attempted by this run.
