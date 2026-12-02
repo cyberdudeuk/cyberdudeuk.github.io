@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work: from blueprints to builds · Public Good Works</title>
+<meta name="description" content="How Em (cyberdudeuk) works: a data architect who builds, the hats worn across the lifecycle, six build-to-last principles with public proof, and a 12-week learning plan anyone can borrow.">
+<link rel="canonical" href="https://cyberdudeuk.github.io/how-i-work/">
+<meta property="og:type" content="profile"><meta property="og:title" content="From blueprints to builds: how I work"><meta property="og:description" content="How Em (cyberdudeuk) works: a data architect who builds, the hats worn across the lifecycle, six build-to-last principles with public proof, and a 12-week learning plan anyone can borrow."><meta property="og:url" content="https://cyberdudeuk.github.io/how-i-work/"><meta property="og:image" content="https://cyberdudeuk.github.io/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e9a23b'/%3E%3Cpath d='M10 11L22 11L16 22Z' fill='none' stroke='%230a1824' stroke-width='2'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%230a1824'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%230a1824'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%230a1824'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("/fonts/space-grotesk-latin-wght.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+body{margin:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:var(--night);padding:.6rem 1rem;font-weight:700;z-index:20}.skip:focus{left:16px;top:16px}
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--onnight);font-weight:700;text-decoration:none;font-size:.9rem;margin-bottom:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Layout: a night-blue blueprint hero, then a single reading column of sections (shape, principles, path, 2027, for you). Tokens follow Public Good Works so it can sit on cyberdudeuk.github.io. */
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --sunk:#EEF1EE; --ink:#13202B; --muted:#4A5866; --line:#D5DCD7;
+  --brand:#0B6E61; --brand-soft:#E2F1EE; --amber:#E9A23B; --amber-text:#8A4500; --amber-soft:#FBEFDB;
+  --night:#0A1824; --night2:#12283A; --grid:rgba(233,162,59,.10); --onnight:#EAF2F7; --onnight2:#A9BDCC;
+  --p1:#1D4ABF; --p1s:#E5ECFB; --p2:#0B6E61; --p2s:#E2F1EE; --p3:#8A4500; --p3s:#FBEFDB; --p4:#5B2F91; --p4s:#EFE7F8;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B141C; --surface:#111E29; --sunk:#0E1922; --ink:#E6EEF4; --muted:#A3B3C1; --line:#24384A;
+  --brand:#5ED1BF; --brand-soft:#0F2D29; --amber:#F2B65E; --amber-text:#F2B65E; --amber-soft:#2E2210;
+  --night:#060F17; --night2:#0D1F2D; --grid:rgba(242,182,94,.09); --onnight:#EAF2F7; --onnight2:#A9BDCC;
+  --p1:#8FAEF5; --p1s:#14223F; --p2:#5ED1BF; --p2s:#0F2D29; --p3:#F2B65E; --p3s:#2E2210; --p4:#C3A6F0; --p4s:#24183A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B141C; --surface:#111E29; --sunk:#0E1922; --ink:#E6EEF4; --muted:#A3B3C1; --line:#24384A;
+  --brand:#5ED1BF; --brand-soft:#0F2D29; --amber:#F2B65E; --amber-text:#F2B65E; --amber-soft:#2E2210;
+  --night:#060F17; --night2:#0D1F2D; --grid:rgba(242,182,94,.09); --onnight:#EAF2F7; --onnight2:#A9BDCC;
+  --p1:#8FAEF5; --p1s:#14223F; --p2:#5ED1BF; --p2s:#0F2D29; --p3:#F2B65E; --p3s:#2E2210; --p4:#C3A6F0; --p4s:#24183A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem)}
+h3{font-size:1.1rem}
+p{margin:0}
+a{color:var(--brand);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.inner{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-text)}
+.muted{color:var(--muted)}
+.ico{width:20px;height:20px;flex:none;vertical-align:-4px}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem;color:var(--onnight);
+  background-color:var(--night);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(160deg,var(--night),var(--night2));background-size:28px 28px,28px 28px,auto}
+.hero .inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center}
+@media (max-width:860px){.hero .inner{grid-template-columns:minmax(0,1fr)}}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(2.4rem,1.6rem + 4vw,4.4rem);font-weight:700;margin-top:.5rem}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{color:var(--onnight2);font-size:1.12rem;max-width:52ch;margin-top:1rem}
+.hero .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.hero .who a,.hero .who span{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;font-weight:700;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--onnight);text-decoration:none;background:rgba(255,255,255,.04)}
+.bp svg{width:100%;height:auto;display:block}
+.bp .ln{fill:none;stroke:var(--onnight2);stroke-width:1.5;stroke-dasharray:5 5}
+.bp .solid{fill:none;stroke:var(--amber);stroke-width:3}
+.bp text{font-family:var(--mono);font-size:11px;fill:var(--onnight2)}
+@media (prefers-reduced-motion:no-preference){
+  .bp .solid{stroke-dasharray:1200;animation:build 2.2s .3s cubic-bezier(.4,0,.2,1) both}
+  @keyframes build{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+}
+
+main{display:flex;flex-direction:column;gap:3.5rem;padding-block:3rem 4rem}
+section{display:flex;flex-direction:column;gap:1.25rem}
+.sh{display:grid;gap:.4rem;max-width:68ch}
+.sh p{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+
+/* shape */
+.shape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:820px){.shape{grid-template-columns:minmax(0,1fr)}}
+.shape figure{margin:0;padding:1.25rem}
+.shape svg{width:100%;height:auto;font-family:var(--body)}
+.shape ul{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.prin{grid-template-columns:minmax(0,1fr)}}
+.pc{padding:1.1rem;display:grid;gap:.5rem;align-content:start}
+.pc .pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.pc .proof{font-size:.86rem;color:var(--muted)}
+.pc .proof a{font-family:var(--mono);font-size:.82rem}
+
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:ph}
+@media (max-width:900px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.path{grid-template-columns:minmax(0,1fr)}}
+.st{overflow:hidden;display:flex;flex-direction:column}
+.st header{padding:.9rem 1rem;display:grid;gap:.2rem}
+.st.p1 header{background:var(--p1s);color:var(--p1)} .st.p2 header{background:var(--p2s);color:var(--p2)} .st.p3 header{background:var(--p3s);color:var(--p3)} .st.p4 header{background:var(--p4s);color:var(--p4)}
+.st header .n{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.st header h3{color:inherit}
+.st .body{padding:.9rem 1rem;display:grid;gap:.6rem;font-size:.92rem}
+.st ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.st li a{font-family:var(--mono);font-size:.8rem;word-break:break-word}
+.st li span{display:block;font-size:.82rem;color:var(--muted)}
+
+/* 2027 */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.goal{padding:1rem 1.1rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;align-items:start}
+.goal .gi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-text)}
+.goal strong{display:block}
+.goal p{font-size:.9rem;color:var(--muted)}
+
+/* for you */
+.foryou{padding:1.25rem;display:grid;gap:1rem;background:var(--brand-soft);border:1px solid var(--line);border-radius:var(--r)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 .88rem var(--body);padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+.weeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.weeks{grid-template-columns:minmax(0,1fr)}}
+.wk{padding:.85rem;display:grid;gap:.3rem;align-content:start;border-top:4px solid var(--line)}
+.wk.p1{border-top-color:var(--p1)} .wk.p2{border-top-color:var(--p2)} .wk.p4{border-top-color:var(--p4)}
+.wk .w{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.wk strong{font-size:.92rem;line-height:1.35}
+.habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.habits{grid-template-columns:minmax(0,1fr)}}
+.habits .card{padding:1rem 1.1rem}
+.habits ul{margin:.5rem 0 0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.92rem}
+.pdp{padding:1.1rem;display:grid;gap:.6rem}
+.pdp pre{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:.95rem;line-height:1.6;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;max-width:80ch}
+.copybtn{justify-self:start;display:inline-flex;gap:6px;align-items:center;font:700 .9rem var(--body);padding:.5rem .95rem;border-radius:999px;border:1px solid var(--brand);background:var(--brand);color:var(--surface);cursor:pointer}
+.comb svg{width:100%;height:auto;display:block;font-family:inherit}
+.hats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.hats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.hats{grid-template-columns:minmax(0,1fr)}}
+.stage{padding:.85rem .9rem;display:grid;gap:.4rem;align-content:start}
+.stage .sn{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.stage ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hatlegend{display:flex;flex-wrap:wrap;gap:8px}
+.hat{font-size:.8rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;border:1.5px solid var(--accent, var(--brand));color:var(--fg, var(--ink));line-height:1.4}
+.hat.c{background:var(--accent, var(--brand));color:var(--surface)} .hat.s{background:transparent} .hat.g{border-style:dashed;border-color:var(--gold, var(--amber-text));color:var(--gold, var(--amber-text))}
+footer{border-top:1px solid var(--line);padding-block:1.5rem 3rem;font-size:.88rem;color:var(--muted)}
+footer .inner{display:grid;gap:.5rem}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.5l3.2-5.5M17 19h2.5l-3.2-5.5M9 6.5L12 1.8l3 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5L5 9.5M16.5 13.5L19 9.5M8 19h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-template" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7v12a2 2 0 002 2h10M10 8h7M10 11h7M10 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="14" width="5" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9" width="5" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="3" width="5" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.7-8 10-4.5-1.3-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5a3.2 3.2 0 010 6.3M18 14.8c2 .7 3.2 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.5l2.2 2.2 4.8-4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 012 2V20a2 2 0 00-2-2H4zM20 4.5h-6a2 2 0 00-2 2V20a2 2 0 012-2h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2l5 6h-2.5l4 5.5h-2.5L20 19H4l4-5.5H5.5l4-5.5H7z" fill="currentColor"/><rect x="10.5" y="19" width="3" height="3" rx=".8" fill="currentColor"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 00-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 014.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.6-2.3 4.4-4.4 4.7.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0012 2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="inner">
+    <div>
+      <a class="back" href="/">&larr; Public Good Works</a><br>
+      <span class="eyebrow">Public Good Works · how I work</span>
+      <h1>From blueprints to <em>builds</em></h1>
+      <p class="lede">I'm Em, cyberdudeuk on GitHub. I'm a data architect working on UK public services. I design the blueprints, and I build them too, so they work for other people and last after I've moved on.</p>
+      <div class="who">
+        <a href="https://cyberdudeuk.github.io/"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Public Good Works</a>
+        <a href="https://github.com/cyberdudeuk"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>@cyberdudeuk</a>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-recycle"/></svg>Reuse · recycle · repurpose</span>
+      </div>
+    </div>
+    <figure class="bp" style="margin:0" aria-labelledby="bp-cap">
+      <svg viewBox="0 0 460 280" role="img" aria-labelledby="bp-cap">
+        <rect class="ln" x="40" y="30" width="380" height="200" rx="6"/>
+        <path class="ln" d="M40 100h380M170 30v200M300 100v130"/>
+        <text x="48" y="22">BLUEPRINT · DATA ARCHITECTURE · REV 2027</text>
+        <path class="solid" d="M40 230V30h380v200zM40 100h380M170 30v200M300 100v130"/>
+        <text x="62" y="70">standards</text><text x="190" y="70">metadata</text><text x="320" y="70">governance</text>
+        <text x="62" y="170">model</text><text x="190" y="170">build + test</text><text x="320" y="170">reuse</text>
+        <text x="48" y="258">BUILT · VERIFIED · SHARED</text>
+      </svg>
+      <figcaption id="bp-cap" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A dashed blueprint grid being drawn over in solid lines, showing a design turning into a build.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="inner" id="main">
+
+  <section aria-labelledby="shape-h">
+    <div class="sh"><span class="eyebrow">My shape</span><h2 id="shape-h">An architect who builds, wearing many hats</h2><p>Architecture is my deepest skill, but it isn't the only one. Across the lifecycle I wear many hats, and engineering is the one I'm growing so I can build what I design.</p></div>
+    <div class="shape">
+      <figure class="card comb"><svg viewBox="0 0 460 280" role="img" aria-labelledby="comb-t"><title id="comb-t">A comb shape: a wide bar for breadth across the lifecycle, with five teeth of different depths. Data architecture is deepest; governance, product and delivery, and community are deep; engineering is growing.</title><rect x="20" y="16" width="420" height="48" rx="10" fill="var(--accent-soft, var(--brand-soft))" stroke="var(--accent, var(--brand))" stroke-width="1.5"/><text x="230" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, var(--brand))">Breadth across the whole lifecycle</text><text x="230" y="54" text-anchor="middle" font-size="10" fill="var(--fg, var(--ink))">define · design · build · test · roll out · embed</text><rect x="28" y="72" width="68" height="190" rx="8" fill="var(--p3s)" stroke="var(--p3)" stroke-width="1.5"/><text x="62" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p3)">Data</text><text x="62" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p3)">architecture</text><text x="62" y="252" text-anchor="middle" font-size="9.5" fill="var(--fg, var(--ink))">core</text><rect x="112" y="72" width="68" height="150" rx="8" fill="var(--p1s)" stroke="var(--p1)" stroke-width="1.5"/><text x="146" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p1)">Governance</text><text x="146" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p1)">&amp; standards</text><text x="146" y="212" text-anchor="middle" font-size="9.5" fill="var(--fg, var(--ink))">deep</text><rect x="196" y="72" width="68" height="135" rx="8" fill="var(--p4s)" stroke="var(--p4)" stroke-width="1.5"/><text x="230" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p4)">Product &amp;</text><text x="230" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p4)">delivery</text><text x="230" y="197" text-anchor="middle" font-size="9.5" fill="var(--fg, var(--ink))">deep</text><rect x="280" y="72" width="68" height="125" rx="8" fill="var(--p2s)" stroke="var(--p2)" stroke-width="1.5"/><text x="314" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p2)">Community</text><text x="314" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="var(--p2)">&amp; story</text><text x="314" y="187" text-anchor="middle" font-size="9.5" fill="var(--fg, var(--ink))">deep</text><rect x="364" y="72" width="68" height="95" rx="8" fill="var(--gold-soft, var(--amber-soft))" stroke="var(--gold, var(--amber-text))" stroke-width="1.5" stroke-dasharray="5 4"/><text x="398" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold, var(--amber-text))">Engineering</text><text x="398" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold, var(--amber-text))">slice</text><text x="398" y="157" text-anchor="middle" font-size="9.5" fill="var(--fg, var(--ink))">growing</text></svg></figure>
+      <div style="display:grid;gap:.8rem">
+        <p>Vision boards are easy to admire and hard to use. I'd rather ship a small thing that works, with tests, a licence and a README, than a large picture nobody can pick up.</p>
+        <ul>
+          <li><strong>Design the standard,</strong> then build the tool that checks it.</li>
+          <li><strong>Write it plainly,</strong> so someone outside the team can reuse it.</li>
+          <li><strong>Leave it in good order,</strong> so it outlives my involvement.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hats-h">
+    <div class="sh"><span class="eyebrow">The hats I wear</span><h2 id="hats-h">From defining the problem to embedding the change</h2><p>On my own projects and in my day job, the same person often defines, designs, builds, tests, rolls out and looks after the thing. These are the hats, stage by stage.</p></div>
+    <div class="hatlegend"><span class="hat c">Core</span><span class="hat s">Strong</span><span class="hat g">Growing</span></div><ol class="hats"><li class="card stage"><span class="sn">01</span><strong>Define</strong><ul><li class="hat s">Product owner</li><li class="hat s">User researcher</li><li class="hat c">Standards analyst</li></ul></li><li class="card stage"><span class="sn">02</span><strong>Design</strong><ul><li class="hat c">Data architect</li><li class="hat s">Service designer</li><li class="hat s">Inclusion lead</li></ul></li><li class="card stage"><span class="sn">03</span><strong>Build</strong><ul><li class="hat g">AI-assisted builder</li><li class="hat g">Agent and MCP engineer</li></ul></li><li class="card stage"><span class="sn">04</span><strong>Develop</strong><ul><li class="hat s">Data modeller</li><li class="hat s">Technical writer</li></ul></li><li class="card stage"><span class="sn">05</span><strong>Test</strong><ul><li class="hat s">Quality assurer</li><li class="hat s">Accessibility tester</li></ul></li><li class="card stage"><span class="sn">06</span><strong>Implement</strong><ul><li class="hat c">Governance and security lead</li><li class="hat g">Release manager</li></ul></li><li class="card stage"><span class="sn">07</span><strong>Roll out</strong><ul><li class="hat s">Programme lead</li><li class="hat s">Storyteller</li></ul></li><li class="card stage"><span class="sn">08</span><strong>Embed</strong><ul><li class="hat s">Community builder</li><li class="hat s">Coach and guide author</li><li class="hat s">Maintainer</li></ul></li></ol>
+  </section>
+
+  <section aria-labelledby="pr-h">
+    <div class="sh"><span class="eyebrow">How I build</span><h2 id="pr-h">Six principles, each with proof</h2><p>Every principle links to public work where you can check it.</p></div>
+    <div class="prin">
+      <article class="card pc"><span class="pi" style="background:var(--brand-soft);color:var(--brand)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Reuse: look before you build</h3><p>Most problems in government have been solved somewhere. Find it first.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/github-repos-asset-catalogue">github-repos-asset-catalogue</a></p></article>
+      <article class="card pc"><span class="pi" style="background:var(--amber-soft);color:var(--amber-text)"><svg class="ico" aria-hidden="true"><use href="#i-template"/></svg></span><h3>Recycle: make it a template</h3><p>When something works, package it so the next person starts ahead.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/dsit-aoc-2026">dsit-aoc-2026</a>, <a href="https://github.com/cyberdudeuk/dam-capability-playbooks">dam-capability-playbooks</a></p></article>
+      <article class="card pc"><span class="pi" style="background:var(--p4s);color:var(--p4)"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></span><h3>Repurpose: one pattern, many uses</h3><p>Build the shared part once and point it at new problems.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/ndl-pubsec-mcp">ndl-pubsec-mcp</a>, one platform across 13 domains</p></article>
+      <article class="card pc"><span class="pi" style="background:var(--p1s);color:var(--p1)"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Scalable: shared, not copied</h3><p>Use open standards so work joins up across departments.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/dcat-ap-uk">dcat-ap-uk</a>, <a href="https://github.com/co-cddo/ukgov-metadata-exchange-model">ukgov-metadata-exchange-model</a></p></article>
+      <article class="card pc"><span class="pi" style="background:var(--p2s);color:var(--p2)"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span><h3>Sustainable: cheap to keep</h3><p>Static sites, free hosting, automated checks and an honest maintenance note.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/cyberdudeuk.github.io">cyberdudeuk.github.io</a></p></article>
+      <article class="card pc"><span class="pi" style="background:var(--amber-soft);color:var(--amber-text)"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Verified and inclusive</h3><p>Run it, don't just read it. Plain English, accessible, an always-human route.</p><p class="proof">Proof: <a href="https://github.com/cyberdudeuk/dq-commons">dq-commons</a>, <a href="https://github.com/cyberdudeuk/plainspoken">plainspoken</a></p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="path-h">
+    <div class="sh"><span class="eyebrow">My learning path</span><h2 id="path-h">Four phases, from hands-on basics to work in the open</h2><p>The framework I use to keep learning. Each phase lists public work that shows it.</p></div>
+    <div class="path">
+      <article class="card st p1"><header><span class="n">Phase 1</span><h3>Foundations</h3></header><div class="body"><p>Practise the basics by hand: read code, write a test, commit small.</p><ul><li><a href="https://github.com/cyberdudeuk/dsit-aoc-2026">dsit-aoc-2026</a><span>Advent of Code, solved without AI</span></li></ul></div></article>
+      <article class="card st p2"><header><span class="n">Phase 2</span><h3>Build things</h3></header><div class="body"><p>Small, useful tools with real users.</p><ul><li><a href="https://github.com/cyberdudeuk/start-a-business-uk">start-a-business-uk</a><span>A citizen journey</span></li><li><a href="https://github.com/cyberdudeuk/young-person-360">young-person-360</a><span>Life-event service</span></li><li><a href="https://github.com/cyberdudeuk/uk-youth-parliament-amplify">uk-youth-parliament-amplify</a><span>Youth voice</span></li></ul></div></article>
+      <article class="card st p3"><header><span class="n">Phase 3</span><h3>Specialise</h3></header><div class="body"><p>Data standards, metadata, quality and AI governance.</p><ul><li><a href="https://github.com/co-cddo/future-data-architecture">future-data-architecture</a><span>Target architecture</span></li><li><a href="https://github.com/cyberdudeuk/ai-capability-governance">ai-capability-governance</a><span>Governing AI</span></li><li><a href="https://github.com/cyberdudeuk/dq-commons">dq-commons</a><span>Data quality</span></li></ul></div></article>
+      <article class="card st p4"><header><span class="n">Phase 4</span><h3>Work in the open</h3></header><div class="body"><p>Guides, communities and tools others adopt.</p><ul><li><a href="https://github.com/cyberdudeuk/opengovernment-uk">opengovernment-uk</a><span>Open government</span></li><li><a href="https://github.com/cyberdudeuk/pubsec-tech-hub">pubsec-tech-hub</a><span>Public sector tech community</span></li><li><a href="https://github.com/cyberdudeuk/awards-and-recognition-hub">awards-and-recognition-hub</a><span>Recognising others</span></li></ul></div></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="g-h">
+    <div class="sh"><span class="eyebrow">2027</span><h2 id="g-h">What I'm working on next</h2><p>Learning goals I'm happy to be held to. Ask me how they're going.</p></div>
+    <div class="goals">
+      <div class="card goal"><span class="gi"><svg class="ico" aria-hidden="true"><use href="#i-review"/></svg></span><div><strong>Read every change before it merges</strong><p>Including the ones AI tools help me write.</p></div></div>
+      <div class="card goal"><span class="gi"><svg class="ico" aria-hidden="true"><use href="#i-recycle"/></svg></span><div><strong>One shared quality workflow</strong><p>The same tests, safety and accessibility checks across my repos.</p></div></div>
+      <div class="card goal"><span class="gi"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></span><div><strong>An open data architecture forum</strong><p>Decisions recorded in public, so others can reuse them.</p></div></div>
+      <div class="card goal"><span class="gi"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><div><strong>Co-maintainers for key projects</strong><p>So nothing important depends on one person.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fy-h">
+    <div class="sh"><span class="eyebrow">For you</span><h2 id="fy-h">Your own 12-week learning resolution</h2><p>Free, browser-based, 15 to 30 minutes a day. Pick a track and copy the objective into your development plan.</p></div>
+    <div class="foryou">
+      <div class="chips" role="group" aria-label="Choose a track" id="tracks"></div>
+      <p id="track-desc" aria-live="polite"></p>
+      <div class="weeks" id="weeks"></div>
+    </div>
+    <div class="habits">
+      <div class="card"><h3>Habits that keep it going</h3><ul><li>15 minutes counts on a hard day.</li><li>Same time, same place.</li><li>Write tomorrow's first task before you stop.</li><li>Never miss twice.</li><li>Track what you made, not what you watched.</li></ul></div>
+      <div class="card"><h3>Made to include everyone</h3><ul><li>Codespaces runs in the browser: no installs or admin rights.</li><li>Any language works.</li><li>No leaderboard. Your pace is the right pace.</li><li>Short sessions fit caring and part-time patterns.</li><li>Ask for reasonable adjustments if you need them.</li></ul></div>
+    </div>
+    <div class="card pdp">
+      <h3>A development objective, ready to paste</h3>
+      <pre id="pdp-text" tabindex="0"></pre>
+      <button type="button" class="copybtn" id="copy-pdp"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Copy objective</span></button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="links"><a href="https://cyberdudeuk.github.io/">Public Good Works</a><a href="https://github.com/cyberdudeuk">GitHub</a><a href="https://cyberdudeuk.github.io/dsit-aoc-2026/">DSIT AoC 2026 guide</a><a href="https://www.gov.uk/service-manual/technology/making-source-code-open-and-reusable">Making source code open</a></div>
+    <span>A personal page. Views are my own, not those of my employer. Code MIT, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  var TRACKS={
+    review:{label:"Reviewer",desc:"For anyone who signs off work. Learn to read changes and approve them, like clearing a submission. No coding needed.",skill:"communicating between the technical and non-technical",
+      wk:["Set up GitHub safely, with two-factor sign-in.","Read three merged pull requests in a public gov repo.","Review a colleague's pull request, step by step.","Leave one suggestion they can accept in one click.","Review one real change on a team repository.","Run a 20-minute show and tell on reviewing."],
+      out:"reviewed and approved at least four pull requests, including two on a team repository"},
+    build:{label:"Builder",desc:"For people who want to write small, useful code. Test first, commit small, get a green tick.",skill:"problem management",
+      wk:["Redo a puzzle you've solved, from memory.","Solve two new puzzles, tests first.","Automate one repetitive task from your job.","Add a test and an automatic check to it.","Open a pull request and ask for a review.","Share the tool with a short README."],
+      out:"built one small tool for my own work with tests passing on every push"},
+    data:{label:"Data practitioner",desc:"For data people. Apply the habits to standards, metadata and quality.",skill:"data standards and metadata management",
+      wk:["Read one cross-government data standard end to end.","Describe one dataset with DCAT fields.","Write three data quality checks as tests.","Review a colleague's metadata change.","Map one data management area to your work.","Present one improvement to your community."],
+      out:"described one dataset to a cross-government metadata standard and added automated quality checks to it"},
+    ai:{label:"AI-assisted builder",desc:"For people using AI at work. Solve it yourself first, then use AI to explain and check. Verify before you share.",skill:"data innovation",
+      wk:["Solve a puzzle yourself, then ask AI for another approach.","Write three checks you'll run on any AI output.","Use AI to draft tests. Read every one.","Catch one AI error and note how.","Review an AI-assisted pull request with a colleague.","Share your AI checklist with your team."],
+      out:"completed six AI-assisted tasks, each checked against my written verification steps, and shared that checklist with my team"}
+  };
+  var PH=["p1","p1","p2","p2","p4","p4"],W=["Weeks 1–2","Weeks 3–4","Weeks 5–6","Weeks 7–8","Weeks 9–10","Weeks 11–12"];
+  var tEl=document.getElementById("tracks"),wEl=document.getElementById("weeks"),pdp=document.getElementById("pdp-text"),desc=document.getElementById("track-desc"),cur="review";
+  try{var s=localStorage.getItem("b2b-track");if(TRACKS[s])cur=s;}catch(e){}
+  Object.keys(TRACKS).forEach(function(k){var c=el("button","chip",TRACKS[k].label);c.type="button";c.dataset.t=k;tEl.appendChild(c);});
+  function render(){var t=TRACKS[cur];
+    tEl.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.t===cur?"true":"false");});
+    desc.textContent=t.desc;wEl.textContent="";
+    t.wk.forEach(function(w,i){var c=el("div","card wk "+PH[i]);c.appendChild(el("span","w",W[i]));c.appendChild(el("strong",null,w));wEl.appendChild(c);});
+    pdp.textContent="Development objective\n\nOver 12 weeks, I will build my digital skills through a "+t.label.toLowerCase()+" programme, practising for at least 15 minutes on most working days. By the end I will have "+t.out+".\n\nHow I'll measure it: a public commit or written log for each week, feedback from at least one colleague, and a short show and tell at the end.\n\nCivil Service behaviours: Developing Self and Others; Changing and Improving. GDaD skill: "+t.skill+".";}
+  tEl.addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;cur=c.dataset.t;try{localStorage.setItem("b2b-track",cur);}catch(x){}render();});
+  render();
+  var b=document.getElementById("copy-pdp");
+  b.addEventListener("click",function(){var l=b.querySelector("span");
+    function sel(){var r=document.createRange();r.selectNodeContents(pdp);var g=window.getSelection();g.removeAllRanges();g.addRange(r);l.textContent="Selected. Press Ctrl+C";}
+    try{navigator.clipboard.writeText(pdp.textContent).then(function(){l.textContent="Copied";setTimeout(function(){l.textContent="Copy objective";},2000);},sel);}catch(e){sel();}});
+})();
+</script>
+</body>
+</html>

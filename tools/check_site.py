@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 EXPECTED_WORKFLOWS = {'pages.yml', 'checks.yml', 'discover.yml', 'triage.yml', 'digest.yml', 'labels.yml', 'codeql.yml', 'scorecard.yml', 'dependency-review.yml', 'artefacts.yml', 'projects.yml', 'cddo-conformance-replay.yml'}
@@ -329,6 +330,23 @@ def problems(root):
     rd = re.search(r'\| Text \| \[?([^\]|.]+)', readme)
     check(bool(foot) and bool(rd) and foot.group(1).strip() == rd.group(1).strip(), 'L27 the footer and README name different text licences for the launchpad')
     check(not foot or 'OGL' not in foot.group(1) and 'Open Government' not in foot.group(1), 'L27 the launchpad text is personal work and must not be under OGL')
+    # L30: the owner's own pages (owner.json "pages") exist, are linked from the About panel, are published by pages.yml,
+    # name themselves as canonical, and load nothing from a third party or show an email address, like the launchpad.
+    about = re.search(r'<section id="about".*?</section>', s, re.S)
+    about = about.group(0) if about else ''
+    for pg in owner.get('pages', []):
+        path = urllib.parse.urlsplit(pg.get('url', '')).path.strip('/')
+        f = root / path / 'index.html' if path else None
+        check(bool(path) and f is not None and f.exists(), f'L30 owner page {pg.get("url")} has no file {path}/index.html')
+        check(f'href="{htmllib.escape(pg.get("url", ""))}"' in about, f'L30 owner page {pg.get("url")} is not linked from the About panel')
+        check(bool(path) and f' {path} ' in pages_yml, f'L30 pages.yml does not publish {path}/')
+        if path and f is not None and f.exists():
+            t = f.read_text(encoding='utf-8')
+            check(f'<link rel="canonical" href="{pg["url"]}">' in t, f'L30 {path}/index.html is not its own canonical')
+            check(not EMAIL.search(t), f'L30 email address in {path}/index.html')
+            for tag in re.findall(r'<(?:link|script|img|source|iframe)\b[^>]*>', t, re.I):
+                for u in re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)', tag, re.I):
+                    check(not re.match(r'(https?:)?//', u, re.I) or 'rel="canonical"' in tag.lower(), f'L30 {path}/index.html loads a third-party resource: {u}')
     # L11: the licence names its holder in full (D-01: it read "Copyright (c) 2026 Em").
     lic = (root / 'LICENSE').read_text(encoding='utf-8')
     m = re.search(r'Copyright \(c\) \d{4} (.+)', lic)
@@ -340,7 +358,7 @@ def main(argv=None):
     root = (argv or sys.argv[1:] or ['.'])[0]
     p = problems(root)
     n = len(json.loads((Path(root) / 'data' / 'projects.json').read_text(encoding='utf-8'))['projects'])
-    print('FAIL\n' + '\n'.join(p) if p else f'PASS: 26 checks, {n} projects')
+    print('FAIL\n' + '\n'.join(p) if p else f'PASS: 27 checks, {n} projects')
     return 1 if p else 0
 
 

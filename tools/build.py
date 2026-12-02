@@ -251,6 +251,17 @@ PROFILE_HOSTS = {'github.com', 'dev.to', 'orcid.org', 'www.linkedin.com', 'zenod
                  'cyberdudeuk.substack.com'}
 
 
+def owner_pages(owner):
+    """The owner's own pages on this site, linked from the About panel. Fail closed: only https addresses on this site."""
+    out = []
+    for pg in owner.get('pages', []):
+        u = urllib.parse.urlsplit(pg.get('url', ''))
+        if u.scheme != 'https' or u.hostname != 'cyberdudeuk.github.io' or not pg.get('name'):
+            raise SystemExit(f'owner.json: page {pg!r} must have a name and an https://cyberdudeuk.github.io/ address')
+        out.append(pg)
+    return out
+
+
 def profiles(owner):
     """The owner's public profile links. Fails closed: only https links to known hosts are published (L24)."""
     out = []
@@ -443,6 +454,7 @@ def build():
                                                                     'codeRepository': p['repo'], 'abstract': p['summary'], 'genre': cats[p['category']]['label']}}
                   for i, p in enumerate(projects)]}}
     about_role = f'<p class="role">{e(owner["role"])}</p>' if owner.get('role') else ''
+    about_pages = ''.join(f'<p class="profiles"><a href="{e(pg["url"])}">{e(pg["name"])}</a></p>' for pg in owner_pages(owner))
     about_profiles = ('<p class="profiles">Elsewhere: ' + ' · '.join(f'<a rel="me" href="{e(p["url"])}">{e(p["name"])}</a>' for p in profiles(owner)) + '</p>') if owner.get('profiles') else ''
     navlinks = '<a href="#projects">Projects</a><a href="#ways-in">Ways in</a><a href="#coverage">Coverage</a><a href="#workshop">Workshop</a><a href="#notes">Notes</a>' + (f'<a href="{e(brd["url"])}">Board{icon("out", 14)}</a>' if brd else '') + '<a href="#feedback">Have your say</a><a href="#about">About</a><a href="#contact">Contact</a>'
     favicon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e9a23b'/%3E"
@@ -578,7 +590,7 @@ def build():
   <section id="about" aria-labelledby="h-about">
    {h2('h-about', 'About', 'info')}
    <div class="grid two">
-    <article class="panel"><h3><span class="tile sm" aria-hidden="true">{icon("person", 16)}</span>Who makes these</h3>{about_role}<p>{e(owner["about"])}</p>{about_profiles}</article>
+    <article class="panel"><h3><span class="tile sm" aria-hidden="true">{icon("person", 16)}</span>Who makes these</h3>{about_role}<p>{e(owner["about"])}</p>{about_pages}{about_profiles}</article>
     <article class="panel"><h3><span class="tile sm" aria-hidden="true">{icon("book", 16)}</span>How to read this page</h3><ul>
      <li>Status is as each project states it. <strong>Prototype</strong> and <strong>proposed</strong> mean not finished and not official.</li>
      <li>Summaries are written from each project's own README.</li>

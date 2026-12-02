@@ -2,6 +2,72 @@
   "_note": "Notes about the work. A note with \"body\" is published here first (its own page plus feed.xml, which other sites import with a link back). A note with \"home\" was first published elsewhere and is only listed. Block types: p, h2, ul. Plain text only; no HTML. Links must be https to a known host (tools/notes.py).",
   "posts": [
     {
+      "id": "blueprints-to-builds",
+      "title": "From blueprints to builds: how I work, and a learning plan you can borrow",
+      "date": "2026-12-02",
+      "summary": "I've written down how I work: an architect who builds, the hats I wear from defining a problem to embedding the change, and a 12-week learning plan anyone can copy into a development plan.",
+      "tags": [
+        "opensource",
+        "govtech",
+        "career",
+        "learning"
+      ],
+      "body": [
+        {
+          "p": "Vision boards are easy to admire and hard to use. I want the things I design to work for other people and to last after I've moved on, so I build them too."
+        },
+        {
+          "h2": "Why I wrote it down"
+        },
+        {
+          "p": "Architecture is my deepest skill, but on most projects the same person defines the problem, designs the answer, builds it, tests it, rolls it out and looks after it. A new page on the launchpad sets out those hats, stage by stage, and marks engineering as the one I'm growing."
+        },
+        {
+          "h2": "How I build"
+        },
+        {
+          "ul": [
+            "Reuse: look before you build. The GitHub Repos Asset Catalogue exists for this.",
+            "Recycle: when something works, turn it into a template others can start from.",
+            "Repurpose: build the shared part once and point it at new problems.",
+            "Keep it scalable, sustainable and verified: open standards, light running costs, and run it rather than just read it.",
+            "Keep it inclusive: plain English, accessible by default, and always a human route."
+          ]
+        },
+        {
+          "h2": "A plan you can use"
+        },
+        {
+          "p": "Advent of Code ends this month. The page includes a 12-week plan for January to March with four tracks: reviewer, builder, data practitioner and AI-assisted builder. Each comes with a development objective you can copy straight into your plan. It's free, works in the browser and takes 15 to 30 minutes a day."
+        },
+        {
+          "p": "These are personal views and personal projects. None is an official government service, policy or endorsement."
+        }
+      ],
+      "links": [
+        {
+          "text": "How I work: from blueprints to builds",
+          "url": "https://cyberdudeuk.github.io/how-i-work/"
+        },
+        {
+          "text": "Public Good Works (launchpad)",
+          "url": "https://cyberdudeuk.github.io/"
+        },
+        {
+          "text": "GitHub",
+          "url": "https://github.com/cyberdudeuk"
+        }
+      ],
+      "projects": [
+        "github-repos-asset-catalogue",
+        "dam-capability-playbooks",
+        "ndl-pubsec-mcp",
+        "dcat-ap-uk",
+        "dq-commons",
+        "plainspoken"
+      ]
+    },
+    {
       "id": "looking-for-users-and-contributors-openuk-awards",
       "title": "Looking for users and contributors: three open public-good projects, aiming for the OpenUK Awards",
       "date": "2026-11-30",
