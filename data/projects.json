@@ -1,7 +1,7 @@
 {
   "launchpad": "cyberdudeuk projects",
   "version": "1.4.0",
-  "updated": "2026-11-25",
+  "updated": "2026-12-04",
   "note": "Every public project in github.com/cyberdudeuk. Summaries are written from each project's own README. Status is as each project states it. tools/discover.py flags any public repository missing from this list.",
   "categories": [
     {
@@ -78,7 +78,7 @@
       "category": "ai",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-24",
+      "updated": "2026-11-30",
       "summary": "Guidance you can act on for governing AI and AI agents in public services: a six-level human review model, evidence and transparency record generators, an agent registry pattern and a weekly signals scan.",
       "audience": "Anyone using, buying, approving or assuring AI in public services",
       "levels": [
@@ -103,7 +103,7 @@
       "category": "standards",
       "status": "Proposed, not endorsed",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-12-02",
       "summary": "A proposed application profile for describing UK public sector datasets and data services, so they can be found, judged and shared across every catalogue. Under review; the endorsed model remains the cross-government metadata exchange model.",
       "audience": "Catalogue owners, metadata leads and data architects",
       "levels": [
@@ -122,7 +122,7 @@
       "category": "data",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-22",
+      "updated": "2026-12-03",
       "summary": "Step-by-step guidance on data governance, data cataloguing and data quality for critical data assets in UK government, built around the data asset management policy.",
       "audience": "Data owners, stewards, catalogue managers and data leaders",
       "levels": [
@@ -141,7 +141,7 @@
       "category": "data",
       "status": "Prototype: in development",
       "since": "2026",
-      "updated": "2026-11-22",
+      "updated": "2026-12-03",
       "summary": "A one-stop shop for the UK government Data Asset Management Policy, made for DAM Policy coordinators and usable by anyone: the policy in plain English, questions and answers, and the return step by step.",
       "audience": "DAM Policy coordinators, data owners and stewards, and anyone working on the return",
       "levels": [
@@ -159,7 +159,7 @@
       "category": "data",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-12-04",
       "summary": "A free, open hub and toolkit for data quality in the public sector: check data, find the frameworks and standards that apply, learn, use AI safely and share what works.",
       "audience": "Anyone responsible for data quality, from first steps to automation",
       "levels": [
@@ -178,7 +178,7 @@
       "category": "government",
       "status": "Prototype: pilot, version 0.3.0",
       "since": "2026",
-      "updated": "2026-11-24",
+      "updated": "2026-12-01",
       "summary": "One register of the UK state: every public body the official registers know about, who it answers to, who pays for it and who owns it, with each fact traced to the source it came from.",
       "audience": "Anyone who needs to know how a public body fits into the state: researchers, journalists, data teams and civic technologists",
       "levels": [
@@ -203,7 +203,7 @@
       "category": "business",
       "status": "Prototype: release 11.0",
       "since": "2026",
-      "updated": "2026-11-22",
+      "updated": "2026-11-29",
       "summary": "Everything you have to do to start a business in the UK, in order: your plan, every step, public body and identifier, the rules your activity triggers, and the four nations, with every claim traced to its source.",
       "audience": "People starting a business, the people who advise them, and the teams who design the journey",
       "levels": [
@@ -228,7 +228,7 @@
       "category": "reuse",
       "status": "Working tool",
       "since": "2026",
-      "updated": "2026-11-25",
+      "updated": "2026-12-03",
       "summary": "Before you build it, look for it. Every UK public sector code project on GitHub in one place, explained in plain English, so you can find work that already exists and decide whether to reuse it.",
       "audience": "Policy leads, service owners, data leaders and engineers",
       "levels": [
@@ -247,7 +247,7 @@
       "category": "reuse",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-24",
+      "updated": "2026-11-30",
       "summary": "The old technology behind UK public services, from COBOL and mainframes to phone lines, emergency radio, devices and encryption: where it runs, what it costs, who can still maintain it, and how to move off it. Every figure links to its source.",
       "audience": "Service owners, digital and technology leaders, workforce planners and engineers",
       "levels": [
@@ -266,7 +266,7 @@
       "category": "reuse",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-24",
+      "updated": "2026-11-30",
       "summary": "What UK public bodies make, run and deploy that you can adopt: an open app store of platforms, products and components, harvested weekly from publiccode.yml, with licence, code, live service and a source for every fact. No ratings or reviews.",
       "audience": "Service teams, product owners, developers and public bodies with products to share",
       "levels": [
@@ -285,7 +285,7 @@
       "category": "knowledge",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-12-02",
       "summary": "A navigable, ontology-backed map of a body of work on UK government data standards, governance and knowledge management, delivered as one self-contained file that works offline.",
       "audience": "People mapping or navigating a large body of knowledge",
       "levels": [
@@ -303,7 +303,7 @@
       "category": "skills",
       "status": "Personal project",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-12-03",
       "summary": "A phone-first speaking coach for anyone who speaks at work, with situations drawn from public sector settings: a daily 20-minute routine, event preparation, speak-and-score, role-play and a live cue card.",
       "audience": "Anyone who wants to speak more clearly at work",
       "levels": [
@@ -320,7 +320,7 @@
       "category": "skills",
       "status": "Personal project: release 2026.11.24.19",
       "since": "2026",
-      "updated": "2026-11-24",
+      "updated": "2026-12-02",
       "summary": "Verified award dates, fair ways to recognise people and teams, and tools to send recognition where people work. A calendar of deadlines and ceremonies for 14 award routes, a finder for which award fits which kind of work, and guidance on everyday recognition. It never submits anything: people always send. Formerly the Recognition Opportunities Portal.",
       "audience": "Civil servants and managers in central government deciding whether and how to nominate or recognise colleagues",
       "levels": [
@@ -338,7 +338,7 @@
       "category": "community",
       "status": "Personal project, unofficial (name provisional)",
       "since": "2026",
-      "updated": "2026-11-22",
+      "updated": "2026-12-02",
       "summary": "A year-round hub celebrating Black and Black-Mixed history, heritage and cultures, Africa and the African diaspora. Launched as the BHM 2026 Hub for Black History Month 2026 in the UK; every figure links to its source.",
       "audience": "Colleagues across the public sector and the wider community",
       "levels": [
@@ -355,7 +355,7 @@
       "category": "experiments",
       "status": "Prototype: alpha, independent work",
       "since": "2026",
-      "updated": "2026-11-20",
+      "updated": "2026-12-04",
       "summary": "An open-source, read-only MCP server and portal for finding UK public sector data, APIs, MCP servers and open standards, and for mapping data exchanges between public bodies by citizen and business journey. Explained for people with no technical background, with a feed other portals can harvest.",
       "audience": "Government and the wider public sector, researchers, journalists and civil society, organisations in every sector, and developers of AI models and MCP servers",
       "levels": [
@@ -374,7 +374,7 @@
       "category": "youth",
       "status": "Prototype",
       "since": "2026",
-      "updated": "2026-11-22",
+      "updated": "2026-11-30",
       "summary": "A youth voice portal: young people's issues, a local routes map, and a dated snapshot of a UK Parliament petition. Public and written for young people.",
       "audience": "Young people, and those who work with them",
       "levels": [
@@ -391,7 +391,7 @@
       "category": "youth",
       "status": "Prototype: release 1.6",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-11-29",
       "summary": "Every child and young person the state holds, loses or never sees, across the UK, from birth: who they are, how many there are, the records kept about them, and where the trail breaks. Every figure cites its source.",
       "audience": "People who design, run or scrutinise services for children and young people, and young people themselves",
       "levels": [
@@ -415,7 +415,7 @@
       "category": "youth",
       "status": "Prototype: release 33",
       "since": "2026",
-      "updated": "2026-11-23",
+      "updated": "2026-11-29",
       "summary": "For young people aged 16 to 24 who are not in work, learning or training, and everyone around them: what helps, what government is doing about it, and how to get into work, learning, training or your own business. Every claim cites its source.",
       "audience": "Young people aged 16 to 24, the people who support them, and the teams who design the services",
       "levels": [
@@ -432,6 +432,29 @@
         "The Milburn Review and every UK strategy that bears on it",
         "Which routes are open in each of the four nations",
         "Formerly Earning or learning"
+      ]
+    },
+    {
+      "id": "dsit-aoc-2026",
+      "name": "Dsit aoc 2026",
+      "category": "experiments",
+      "status": "Experiment: new, not yet reviewed",
+      "since": "2026",
+      "updated": "2026-12-03",
+      "summary": "Step-by-step guide and template for DSIT Advent of Code 2026: code in the open with GitHub from day 1. Join #all-dsit-aoc on DSIT Slack.",
+      "audience": "To be confirmed by the owner",
+      "levels": [
+        "Beginner"
+      ],
+      "site": "https://cyberdudeuk.github.io/dsit-aoc-2026/",
+      "repo": "https://github.com/cyberdudeuk/dsit-aoc-2026",
+      "licence": "MIT",
+      "new": true,
+      "highlights": [
+        "advent-of-code",
+        "coding-in-the-open",
+        "dsit-aoc-2026",
+        "github-guide"
       ]
     }
   ],
