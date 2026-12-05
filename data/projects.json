@@ -188,7 +188,7 @@
       ],
       "site": "https://cyberdudeuk.github.io/opengovernment-uk/",
       "repo": "https://github.com/cyberdudeuk/opengovernment-uk",
-      "licence": "MIT code, OGL v3.0 data",
+      "licence": "MIT code, CC BY 4.0 documentation, OGL v3.0 data",
       "new": true,
       "highlights": [
         "3,477 public bodies, each traced to source",
@@ -311,7 +311,7 @@
       ],
       "site": "https://cyberdudeuk.github.io/plainspoken/",
       "repo": "https://github.com/cyberdudeuk/plainspoken",
-      "licence": "PolyForm Noncommercial 1.0.0 code (see repository for content)",
+      "licence": "PolyForm Noncommercial 1.0.0 code, CC BY-NC 4.0 content",
       "new": false
     },
     {

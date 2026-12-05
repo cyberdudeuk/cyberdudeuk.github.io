@@ -1,5 +1,13 @@
 # Changelog
 
+## 5 December 2026: licence lines checkable for every card
+
+- The OpenGovernment UK card now names its CC BY 4.0 documentation as well as MIT code and OGL v3.0 data, and the
+  Plainspoken card names its CC BY-NC 4.0 content instead of "see repository for content". Both follow the
+  repositories' own licence files; no licence changes.
+- The discovery routine can now read CC BY-NC 4.0 on a card (D-46), so these cards can be checked against each
+  repository's new publiccode.yml (#48).
+
 ## 5 December 2026: card dates and a new card
 
 - 18 cards' "updated" dates refreshed by the discovery routine (branch `routine/discover`, 4 December).

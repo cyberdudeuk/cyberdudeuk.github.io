@@ -449,6 +449,10 @@ class LicenceDrift(unittest.TestCase):
     def test_card_text_maps_to_spdx(self):
         self.assertEqual(discover.card_licences('MIT code, CC BY 4.0 content'), {'MIT', 'CC-BY-4.0'})
         self.assertEqual(discover.card_licences('Apache 2.0'), {'Apache-2.0'})
+        # D-46: the Plainspoken card could not name its CC BY-NC 4.0 content licence, so its publiccode.yml could
+        # never match. The non-commercial licence must not also read as plain CC BY 4.0.
+        self.assertEqual(discover.card_licences('PolyForm Noncommercial 1.0.0 code, CC BY-NC 4.0 content'),
+                         {'PolyForm-Noncommercial-1.0.0', 'CC-BY-NC-4.0'})
 
     def test_matching_licences_are_not_flagged(self):
         self.assertEqual(discover.fact_drift(repo('alpha'), self.CARD, {'MIT', 'OGL-UK-3.0'}), [])
