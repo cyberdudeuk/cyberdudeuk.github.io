@@ -53,7 +53,7 @@ def last_change_by_person(name):
 
 
 CARD_SPDX = {'MIT': 'MIT', 'OGL v3.0': 'OGL-UK-3.0', 'CC BY 4.0': 'CC-BY-4.0', 'Apache 2.0': 'Apache-2.0',
-             'PolyForm Noncommercial': 'PolyForm-Noncommercial-1.0.0'}
+             'PolyForm Noncommercial': 'PolyForm-Noncommercial-1.0.0', 'CC BY-NC 4.0': 'CC-BY-NC-4.0'}
 
 
 def card_licences(text):
