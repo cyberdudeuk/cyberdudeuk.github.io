@@ -436,19 +436,19 @@
     },
     {
       "id": "dsit-aoc-2026",
-      "name": "Dsit aoc 2026",
+      "name": "DSIT Advent of Code 2026: code in the open",
       "category": "experiments",
       "status": "Experiment: new, not yet reviewed",
       "since": "2026",
       "updated": "2026-12-03",
-      "summary": "Step-by-step guide and template for DSIT Advent of Code 2026: code in the open with GitHub from day 1. Join #all-dsit-aoc on DSIT Slack.",
-      "audience": "To be confirmed by the owner",
+      "summary": "Step-by-step guide and template for DSIT Advent of Code 2026: your own public repository with tests and automatic checks by the end of day 1. Join #all-dsit-aoc on DSIT Slack.",
+      "audience": "People in DSIT and across government taking part in Advent of Code 2026, including those new to GitHub",
       "levels": [
         "Beginner"
       ],
       "site": "https://cyberdudeuk.github.io/dsit-aoc-2026/",
       "repo": "https://github.com/cyberdudeuk/dsit-aoc-2026",
-      "licence": "MIT",
+      "licence": "MIT code, OGL v3.0 content",
       "new": true,
       "highlights": [
         "advent-of-code",
