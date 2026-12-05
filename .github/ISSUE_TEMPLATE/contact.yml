@@ -38,6 +38,7 @@ body:
         - "Young Person 360º: before the label"
         - Earning, learning and training
         - NDL PubSec MCP
+        - "DSIT Advent of Code 2026: code in the open"
         - Something else
     validations:
       required: true

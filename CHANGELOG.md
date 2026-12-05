@@ -1,5 +1,12 @@
 # Changelog
 
+## 5 December 2026: card dates and a new card
+
+- 18 cards' "updated" dates refreshed by the discovery routine (branch `routine/discover`, 4 December).
+- New card: DSIT Advent of Code 2026: code in the open. The routine's draft name, audience and licence are replaced with
+  the repository's own wording (README and LICENSE: MIT code, OGL v3.0 guide text). The contact form lists it, as
+  check L15 requires.
+
 ## 2 December 2026: How I work page, owner role and a new note
 
 - New owner page at [/how-i-work/](https://cyberdudeuk.github.io/how-i-work/): "From blueprints to builds". It covers the
