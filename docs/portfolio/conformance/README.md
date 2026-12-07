@@ -1,6 +1,6 @@
 # Three-repository GDS-DTX conformance results
 
-**Updated:** 1 December 2026  
+**Updated:** 7 December 2026  
 **Scope:** exactly **co-cddo/MoG-Navigator**, **co-cddo/ocdo-data-foundations**, and **co-cddo/ukgov-metadata-exchange-model**.
 
 The 28 November reports remain frozen canonical evidence. The replay runs canonical and remediated candidate checkers against exact pinned source snapshots. Candidate scores are review-only until checker adoption is formally reviewed.
@@ -21,6 +21,15 @@ The 28 November reports remain frozen canonical evidence. The replay runs canoni
 - Catalogue Documentation kit [#46594392111](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46594392111), Pages [#46594392118](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46594392118), and CodeQL [#46594392083](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/46594392083): **PASS**.
 
 See [the detailed 1 December review](replay-review-2026-12-01.md).
+
+## Daily CI and source blocker checkpoint — 7 December 2026
+
+[Full public-safe review](replay-review-2026-12-07.md) records latest PR #46/#67 and main CI evidence, inspected job steps, UK MEM failed-step logs, rights gates and owner actions.
+
+- Catalogue main head `4cced4c8cfe74c2fad2fc58fb16a8252680a1241`: [Build #47662441659](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/47662441659), [Docs #47662441657](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/47662441657), [CodeQL #47662441784](https://github.com/cyberdudeuk/github-repos-asset-catalogue/actions/runs/47662441784) PASS; all 47 build steps PASS, including C-DIST-01..05.
+- Portfolio main head `24f971d67c7f51da00d7f9afaad91ee7271b738e`: [Checks #47767841086](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/47767841086), [Docs #47767841002](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/47767841002), [CodeQL #47767840995](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/47767840995), [Publish #47767840994](https://github.com/cyberdudeuk/cyberdudeuk.github.io/actions/runs/47767840994) PASS; all site/unit/JS/lint/browser steps PASS.
+- UK MEM main commit `4437a27b27fe0fb20bb51493d45b4c4858d2f32b`: Build/Test [#47373464609], Docker [#47373464625], Docs [#47373465116] FAIL on missing `gen-project` and Poetry root package install; CodeQL [#47373464684] PASS. Exact failure logs and proposed owner-authorized fix are in the linked review.
+- Candidate replay remains 1 December; scores are not fresh and all three repositories remain NOT READY. Do not infer readiness from central CI success.
 
 ## Frozen canonical reports
 
