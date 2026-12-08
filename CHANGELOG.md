@@ -1,5 +1,10 @@
 # Changelog
 
+## 8 December 2026: LinkedIn link removed
+
+- The About panel, the schema.org sameAs list, the feed and two notes no longer link a LinkedIn profile, on privacy
+  grounds. The link was removed from `data/owner.json` and `data/posts.json` and the pages rebuilt; no other change.
+
 ## 5 December 2026: licence lines checkable for every card
 
 - The OpenGovernment UK card now names its CC BY 4.0 documentation as well as MIT code and OGL v3.0 data, and the
