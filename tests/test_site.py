@@ -4,6 +4,7 @@ Run: python -m unittest discover -s tests
 """
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -213,6 +214,28 @@ class Site(unittest.TestCase):
     def test_L6_redirect_removed(self):
         self.edit('404.html', 'tool-triage', 'tool-nothing')
         self.fails_with('L6')
+
+    def test_L31_moved_forward_removed(self):
+        self.edit('404.html', '"dcat-ap-uk": "https://gds-dtx.github.io/dcat-ap-uk/"', '"dcat-ap-uk": "https://gds-dtx.github.io/elsewhere/"')
+        self.fails_with('L31')
+
+    def test_L31_moved_listing_removed(self):
+        self.edit('404.html', '<a href="https://gds-dtx.github.io/dsit-aoc/">', '<a href="https://gds-dtx.github.io/">')
+        self.fails_with('L31')
+
+    def test_L31_folder_hides_forward(self):
+        (self.tmp / 'dcat-ap-uk').mkdir()
+        self.fails_with('L31')
+
+    def test_L31_build_refuses_unsafe_target(self):
+        for bad in ('https://evil.example/', 'javascript:alert(1)//', 'https://gds-dtx.github.io/x"><script>'):
+            p = self.tmp / 'data' / 'moved.json'
+            d = json.loads(p.read_text(encoding='utf-8'))
+            d['moved'][0]['to'] = bad
+            p.write_text(json.dumps(d), encoding='utf-8')
+            r = subprocess.run([sys.executable, str(self.tmp / 'tools' / 'build.py')], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0, bad)
+            self.assertIn('moved.json', r.stderr + r.stdout)
 
     def test_L7_missing_issue_form(self):
         (self.tmp / '.github' / 'ISSUE_TEMPLATE' / 'contact.yml').unlink()

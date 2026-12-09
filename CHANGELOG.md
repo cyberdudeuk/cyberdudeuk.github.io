@@ -1,5 +1,14 @@
 # Changelog
 
+## 9 December 2026: old addresses of moved projects forward to gds-dtx
+
+- Five projects moved to the gds-dtx organisation: DAM capability playbooks, DAM Policy Explorer, DCAT-AP-UK, the
+  GitHub Repos Asset Catalogue and the DSIT Advent of Code 2026 guide (now `dsit-aoc`). Their old
+  cyberdudeuk.github.io addresses had started returning "Page not found".
+- The 404 page now sends each old address, with the same path, to the project's new site, and lists the moves for
+  readers without JavaScript. The list lives in `data/moved.json`; the build refuses any target outside
+  gds-dtx.github.io (D-48, check L31).
+
 ## 8 December 2026: LinkedIn link removed
 
 - The About panel, the schema.org sameAs list, the feed and two notes no longer link a LinkedIn profile, on privacy

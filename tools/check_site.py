@@ -347,6 +347,16 @@ def problems(root):
             for tag in re.findall(r'<(?:link|script|img|source|iframe)\b[^>]*>', t, re.I):
                 for u in re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)', tag, re.I):
                     check(not re.match(r'(https?:)?//', u, re.I) or 'rel="canonical"' in tag.lower(), f'L30 {path}/index.html loads a third-party resource: {u}')
+    # L31 (D-48): every project that moved out of this account still has its old address forwarded, by the 404 page,
+    # to its new site under an allowed host, and is listed there for readers without JavaScript.
+    mf = root / 'data' / 'moved.json'
+    moved = json.loads(mf.read_text(encoding='utf-8')).get('moved', []) if mf.exists() else []
+    for m in moved:
+        to, path = m.get('to', ''), m.get('path', '')
+        check(to.startswith('https://gds-dtx.github.io/') and to.endswith('/'), f'L31 moved project {path} forwards outside gds-dtx.github.io: {to}')
+        check(f'"{path}": "{to}"' in nf, f'L31 404.html does not forward /{path}/ to {to}')
+        check(f'<a href="{htmllib.escape(to)}">' in nf, f'L31 404.html does not list where {path} moved to')
+        check(not (root / path).exists(), f'L31 a folder /{path}/ here would hide the forward for a moved project')
     # L11: the licence names its holder in full (D-01: it read "Copyright (c) 2026 Em").
     lic = (root / 'LICENSE').read_text(encoding='utf-8')
     m = re.search(r'Copyright \(c\) \d{4} (.+)', lic)
