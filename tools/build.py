@@ -27,7 +27,26 @@ OLD_TOOLKIT_SECTIONS = ['start-here', 'knowledge', 'toolkit', 'tools', 'assuranc
                         'tool-atrs', 'tool-pqc', 'tool-plain']
 NEW_TOOLKIT = 'https://cyberdudeuk.github.io/ai-capability-governance/'
 LEVELS = ('Beginner', 'Intermediate', 'Advanced')
+MOVED_HOSTS = ('https://gds-dtx.github.io/',)  # D-48: the only places an old project address may forward to
+MOVED_PATH = re.compile(r'^[a-z0-9][a-z0-9.-]{0,99}$')
 e = html.escape
+
+
+def load_moved():
+    """Projects that moved to another account: their old paths and new sites (data/moved.json). Fails closed (D-48)."""
+    f = ROOT / 'data' / 'moved.json'
+    if not f.exists():
+        return []
+    moved = json.loads(f.read_text(encoding='utf-8')).get('moved', [])
+    seen = set()
+    for m in moved:
+        to, path = m.get('to', ''), m.get('path', '')
+        if not MOVED_PATH.match(path) or path in seen:
+            raise SystemExit(f'moved.json: bad or repeated path {path!r}')
+        if not (to.startswith(MOVED_HOSTS) and to.endswith('/') and '"' not in to and '<' not in to) or not m.get('name'):
+            raise SystemExit(f'moved.json: {path} must have a name and forward to an address under {MOVED_HOSTS}')
+        seen.add(path)
+    return moved
 
 ICONS = {  # simple 24px line icons, drawn here so the page makes no third-party requests
     'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -632,14 +651,19 @@ def build():
 </html>
 '''
     (ROOT / 'index.html').write_text(page, encoding='utf-8')
+    moved = load_moved()
+    moved_map = json.dumps({m['path']: m['to'] for m in moved}, ensure_ascii=True).replace('</', '<\\/')
+    moved_items = ''.join(f'<li>{e(m["name"])} has moved to <a href="{e(m["to"])}">{e(m["to"])}</a></li>' for m in moved)
     notfound = f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found: {e(owner.get("site_name") or owner["display_name"])}</title><link rel="stylesheet" href="/{asset("styles.css")}">
 <script>/* Old toolkit links: send them to its new address with the same section. */
 (function(){{var h=(location.hash||'').slice(1);var old={json.dumps(OLD_TOOLKIT_SECTIONS)};if(location.pathname==='/'&&old.indexOf(h)>-1){{location.replace('{NEW_TOOLKIT}#'+h);}}}})();</script>
+<script>/* Projects that moved to another account: send the old address, with the same path, to the new site (D-48). */
+(function(){{var m={moved_map};var p=location.pathname.split('/');var k=p[1];if(k&&Object.prototype.hasOwnProperty.call(m,k)){{location.replace(m[k]+p.slice(2).join('/')+location.search+location.hash);}}}})();</script>
 </head><body><main class="wrap nf" id="main"><p class="eyebrow">Error 404</p><h1>Page not found</h1>
 <p>The address may be mistyped, or the page may have moved.</p>
-<ul><li><a href="/">See every project</a></li><li>The Public AI Utility Toolkit is now <a href="{NEW_TOOLKIT}">AI Capability Governance and Implementation</a></li><li><a href="{CONTACT}">Tell us about a broken link</a></li></ul>
+<ul><li><a href="/">See every project</a></li><li>The Public AI Utility Toolkit is now <a href="{NEW_TOOLKIT}">AI Capability Governance and Implementation</a></li>{moved_items}<li><a href="{CONTACT}">Tell us about a broken link</a></li></ul>
 </main></body></html>
 '''
     (ROOT / '404.html').write_text(notfound, encoding='utf-8')

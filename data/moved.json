@@ -1,0 +1,10 @@
+{
+  "note": "Projects whose repository moved out of this account. The 404 page sends their old addresses, with the same path, to the new site. Never reuse one of these names for a new repository here: GitHub would drop its redirects.",
+  "moved": [
+    {"path": "dam-capability-playbooks", "name": "DAM capability playbooks", "to": "https://gds-dtx.github.io/dam-capability-playbooks/", "moved": "2026-12-09"},
+    {"path": "dam-policy-explorer", "name": "DAM Policy Explorer", "to": "https://gds-dtx.github.io/dam-policy-explorer/", "moved": "2026-12-09"},
+    {"path": "dcat-ap-uk", "name": "DCAT-AP-UK", "to": "https://gds-dtx.github.io/dcat-ap-uk/", "moved": "2026-12-09"},
+    {"path": "github-repos-asset-catalogue", "name": "GitHub Repos Asset Catalogue", "to": "https://gds-dtx.github.io/github-repos-asset-catalogue/", "moved": "2026-12-09"},
+    {"path": "dsit-aoc-2026", "name": "DSIT Advent of Code 2026 guide", "to": "https://gds-dtx.github.io/dsit-aoc/", "moved": "2026-12-09"}
+  ]
+}
