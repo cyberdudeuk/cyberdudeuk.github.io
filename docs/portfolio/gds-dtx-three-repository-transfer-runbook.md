@@ -223,3 +223,10 @@ Eleven PRs remain open: PR #99 plus Dependabot PRs #105, #104, #103, #101, #96, 
 - Transfer, recreation, rename, visibility changes, cutover and post-transfer validation: **NOT STARTED**.
 
 The hard stops in sections 1–6 continue to apply. No migration action is authorised or attempted by this run.
+
+
+## Live ownership and replay checkpoint — 12 December 2026
+
+The latest read-only recheck is recorded in [the full 12 December review](replay-review-2026-12-12.md). Key correction to the 10 December snapshot: the original UK MEM repository ID 609158501 now resolves as `gds-dtx/ukgov-metadata-exchange-model`; the old `co-cddo` API route returns HTTP 301. This is an in-place transfer, with exact transfer date/operator not established. The connected identity has pull-only access at the destination. Main remains at the 4 December commit; the old co-cddo Pages URL remains in README and continuity is unverified. Open PR #99 deletes the Docker Image CI workflow without replacement and must not be treated as a fix. Build/Test, Docker and Docs last failed on the recorded `gen-project`/Poetry installation errors; CodeQL passed. The 10 December replay #48586067243 passed for the three November-pinned snapshots, but candidate verdicts remain NOT READY (MoG 6/10, OCDO 5/10, UK MEM 4/10) and it is not a post-transfer assessment.
+
+MoG-Navigator and OCDO Data Foundations remain in `co-cddo` in the observed search results; their GDS-DTX destinations were not found. MoG source admin/maintain/push is available to the connected identity; OCDO source push is available but admin/maintain is not. Transfer and post-transfer validation remain incomplete for both. See the dated review for evidence and exact gates.
