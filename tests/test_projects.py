@@ -239,5 +239,17 @@ class StatusRules(unittest.TestCase):
         self.assertIn("os.environ.get('AUTOMATION') == 'off'", (ROOT / 'tools' / 'projects_sync.py').read_text(encoding='utf-8'))
 
 
+class MovedRepositories(unittest.TestCase):
+    def test_moved_project_is_read_in_its_new_home(self):
+        # D-49: activity for a project that moved to gds-dtx is read from gds-dtx, not the old account.
+        self.assertEqual(ps.repo_path('https://github.com/gds-dtx/dsit-aoc'), 'gds-dtx/dsit-aoc')
+        asked = []
+        ps.activity('gds-dtx/dsit-aoc', get=lambda path: asked.append(path) or None, today=date(2026, 12, 18))
+        self.assertTrue(asked and all(x.startswith('repos/gds-dtx/dsit-aoc') for x in asked), asked)
+        asked.clear()
+        ps.activity('alpha', get=lambda path: asked.append(path) or None, today=date(2026, 12, 18))
+        self.assertTrue(all(x.startswith('repos/cyberdudeuk/alpha') for x in asked), asked)
+
+
 if __name__ == '__main__':
     unittest.main()
