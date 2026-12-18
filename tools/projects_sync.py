@@ -54,13 +54,19 @@ def gh_json(path):
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
 
 
+def repo_path(url):
+    """owner/name from a repository address, so projects that moved to gds-dtx are read in their new home (D-49)."""
+    return '/'.join(url.rstrip('/').split('/')[-2:])
+
+
 def activity(name, get=gh_json, today=None):
     """What the repository shows about its own activity, read through the REST API with the workflow token."""
     today = today or date.today()
-    repo = get(f'repos/{OWNER}/{name}') or {}
-    pulls = get(f'repos/{OWNER}/{name}/pulls?state=open&per_page=100') or []
-    rel = get(f'repos/{OWNER}/{name}/releases/latest') or {}
-    commits = get(f'repos/{OWNER}/{name}/commits?per_page=50') or []
+    full = name if '/' in name else f'{OWNER}/{name}'  # D-49: a moved project is read where it now lives (gds-dtx/<name>)
+    repo = get(f'repos/{full}') or {}
+    pulls = get(f'repos/{full}/pulls?state=open&per_page=100') or []
+    rel = get(f'repos/{full}/releases/latest') or {}
+    commits = get(f'repos/{full}/commits?per_page=50') or []
     by_people = [c for c in commits if (c.get('author') or {}).get('login') not in discover.BOTS
                  and c['commit']['author']['name'] not in discover.BOTS]
     days = [(today - date.fromisoformat(c['commit']['committer']['date'][:10])).days for c in by_people]
@@ -257,7 +263,7 @@ def sync(board, data, act_for, today=None):
     pid = board.project(options)
     fields = board.fields(pid, options) if pid else {}
     existing = board.items(pid) if pid else {}
-    items = [item_for(card, areas, act_for(card['repo'].rstrip('/').split('/')[-1]), today) for card in data['projects']]
+    items = [item_for(card, areas, act_for(repo_path(card['repo'])), today) for card in data['projects']]
     for item in items:
         if pid:
             board.upsert(pid, fields, existing, item)
@@ -295,7 +301,7 @@ def main(argv=None):
     if off:
         print('Kill switch is off: reporting only, changing nothing.')
     if not token:
-        items = [item_for(c, {x['id']: x['label'] for x in data['categories']}, activity(c['repo'].rstrip('/').split('/')[-1]))
+        items = [item_for(c, {x['id']: x['label'] for x in data['categories']}, activity(repo_path(c['repo'])))
                  for c in data['projects']]
         for item in items:
             print(json.dumps(item, indent=1, ensure_ascii=False))
