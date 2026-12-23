@@ -1,5 +1,13 @@
 # Changelog
 
+## 18 December 2026: moved projects link to their new home
+
+- The cards for DAM capability playbooks, DAM Policy Explorer, DCAT-AP-UK, the GitHub Repos Asset Catalogue and the
+  DSIT Advent of Code 2026 guide now link their gds-dtx sites and repositories, not the old addresses (D-49).
+- Check L3 accepts a gds-dtx link only for a project listed in `data/moved.json`; the projects routine reads a moved
+  project's activity from gds-dtx, and the discovery routine no longer reports it as gone.
+- `CITATION.cff` now gives version 1.3.3, the latest release, in step with `.zenodo.json` (it said 1.0.0).
+
 ## 9 December 2026: old addresses of moved projects forward to gds-dtx
 
 - Five projects moved to the gds-dtx organisation: DAM capability playbooks, DAM Policy Explorer, DCAT-AP-UK, the

@@ -70,6 +70,8 @@ def problems(root):
     finally:
         shutil.rmtree(tmp)
     # L3: every project is complete and honest about where it lives.
+    mf3 = root / 'data' / 'moved.json'
+    moved_to = {m.get('path', ''): m.get('to', '') for m in json.loads(mf3.read_text(encoding='utf-8')).get('moved', [])} if mf3.exists() else {}
     cats = {c['id'] for c in d['categories']}
     ids = [p.get('id') for p in d['projects']]
     check(len(ids) == len(set(ids)), 'L3 duplicate project ids')
@@ -79,8 +81,12 @@ def problems(root):
             check(bool(p.get(f)), f'L3 {pid} missing {f}')
         check(p.get('category') in cats, f'L3 {pid} has an unknown category')
         check(set(p.get('levels', [])) <= LEVELS and p.get('levels'), f'L3 {pid} levels must be Beginner, Intermediate or Advanced')
-        check(p.get('repo', '').startswith('https://github.com/cyberdudeuk/'), f'L3 {pid} repo is not in github.com/cyberdudeuk')
-        check(not p.get('site') or p['site'].startswith('https://cyberdudeuk.github.io/'), f'L3 {pid} site is not on cyberdudeuk.github.io')
+        # D-49: a project listed in data/moved.json lives in gds-dtx; its card links there, not at the old address.
+        gone = moved_to.get(pid)
+        check(p.get('repo', '').startswith('https://github.com/gds-dtx/' if gone else 'https://github.com/cyberdudeuk/'),
+              f'L3 {pid} repo is not in github.com/{"gds-dtx" if gone else "cyberdudeuk"}')
+        check(not p.get('site') or (p['site'] == gone if gone else p['site'].startswith('https://cyberdudeuk.github.io/')),
+              f'L3 {pid} site is not {gone or "on cyberdudeuk.github.io"}')
         check(bool(p.get('site')) or bool(p.get('how')), f'L3 {pid} has no site, so it must say how to use it ("how")')
         check(re.fullmatch(r'\d{4}-\d{2}-\d{2}', p.get('updated', '')) is not None, f'L3 {pid} updated is not a date')
     # L4: every project is on the page, with its links.

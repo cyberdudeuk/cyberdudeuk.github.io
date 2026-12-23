@@ -120,7 +120,8 @@ def findings(repos, data, last_change=None, licences=None):
                 if when and when > listed[name]['updated']:
                     out.append(f"{r['name']} was updated on {when}; its card says {listed[name]['updated']}")
     for name, p in sorted(listed.items()):
-        if name not in live:
+        # D-49: a project that moved to gds-dtx is not expected among this account's repositories.
+        if name not in live and p['repo'].startswith(f'https://github.com/{OWNER}/'):
             out.append(f"Listed project {p['name']} has no public repository any more ({p['repo']})")
     return out
 
