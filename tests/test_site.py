@@ -215,6 +215,19 @@ class Site(unittest.TestCase):
         self.edit('404.html', 'tool-triage', 'tool-nothing')
         self.fails_with('L6')
 
+    def test_L3_moved_project_keeps_old_address(self):
+        # D-49: five moved projects' cards still linked their old cyberdudeuk addresses after the move to gds-dtx.
+        def old_address(d):
+            p = next(x for x in d['projects'] if x['id'] == 'dcat-ap-uk')
+            p['site'], p['repo'] = 'https://cyberdudeuk.github.io/dcat-ap-uk/', 'https://github.com/cyberdudeuk/dcat-ap-uk'
+        self.data(old_address)
+        self.fails_with('L3')
+
+    def test_L3_unmoved_project_cannot_claim_gds_dtx(self):
+        # D-49: only a project listed in data/moved.json may link to gds-dtx.
+        self.data(lambda d: next(x for x in d['projects'] if x['id'] == 'plainspoken').update(repo='https://github.com/gds-dtx/plainspoken'))
+        self.fails_with('L3')
+
     def test_L31_moved_forward_removed(self):
         self.edit('404.html', '"dcat-ap-uk": "https://gds-dtx.github.io/dcat-ap-uk/"', '"dcat-ap-uk": "https://gds-dtx.github.io/elsewhere/"')
         self.fails_with('L31')
@@ -437,6 +450,11 @@ class Discover(unittest.TestCase):
     def test_negative_stale_card_and_gone_repo(self):
         self.assertTrue(any('its card says' in x for x in discover.findings([repo('alpha', pushed='2026-11-07T00:00:00Z')], self.DATA)))
         self.assertTrue(any('no public repository' in x for x in discover.findings([], self.DATA)))
+
+    def test_moved_project_is_not_reported_gone(self):
+        # D-49: a card that now links to gds-dtx is not expected among this account's repositories.
+        data = {'projects': [{'name': 'Moved', 'repo': 'https://github.com/gds-dtx/moved', 'updated': '2026-11-05'}]}
+        self.assertEqual(discover.findings([], data), [])
 
     def test_bot_only_push_is_not_flagged(self):
         # D-07: a Dependabot merge after the card's date is not a change to the project.
