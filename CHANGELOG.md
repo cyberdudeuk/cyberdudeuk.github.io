@@ -1,5 +1,9 @@
 # Changelog
 
+## 24 December 2026: the README and How I work link moved projects at gds-dtx
+
+- Four links to projects that moved on 9 December used their old addresses (D-50). Check L31 now reads both pages.
+
 ## 18 December 2026: moved projects link to their new home
 
 - The cards for DAM capability playbooks, DAM Policy Explorer, DCAT-AP-UK, the GitHub Repos Asset Catalogue and the
