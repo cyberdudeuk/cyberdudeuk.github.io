@@ -236,6 +236,11 @@ class Site(unittest.TestCase):
         self.edit('404.html', '<a href="https://gds-dtx.github.io/dsit-aoc/">', '<a href="https://gds-dtx.github.io/">')
         self.fails_with('L31')
 
+    def test_L31_old_address_in_readme(self):
+        # D-50
+        self.edit('README.md', 'https://gds-dtx.github.io/dcat-ap-uk/', 'https://cyberdudeuk.github.io/dcat-ap-uk/')
+        self.fails_with('L31')
+
     def test_L31_folder_hides_forward(self):
         (self.tmp / 'dcat-ap-uk').mkdir()
         self.fails_with('L31')

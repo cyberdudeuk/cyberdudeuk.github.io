@@ -35,11 +35,11 @@ the public sector, and some personal projects. Each lives in its own repository 
 | Area | Projects |
 |---|---|
 | AI governance | [AI Capability Governance and Implementation](https://cyberdudeuk.github.io/ai-capability-governance/) |
-| Data standards and metadata | [DCAT-AP-UK](https://cyberdudeuk.github.io/dcat-ap-uk/) (proposed, not endorsed) |
-| Data management and quality | [Data Asset Management capability playbooks](https://cyberdudeuk.github.io/dam-capability-playbooks/), [Public Sector Data Quality Commons](https://cyberdudeuk.github.io/dq-commons/) |
+| Data standards and metadata | [DCAT-AP-UK](https://gds-dtx.github.io/dcat-ap-uk/) (proposed, not endorsed) |
+| Data management and quality | [Data Asset Management capability playbooks](https://gds-dtx.github.io/dam-capability-playbooks/), [Public Sector Data Quality Commons](https://cyberdudeuk.github.io/dq-commons/) |
 | Open government and public bodies | [OpenGovernment UK](https://cyberdudeuk.github.io/opengovernment-uk/) (pilot) |
 | Starting and running a business | [Starting a business in the UK](https://cyberdudeuk.github.io/start-a-business-uk/) (prototype) |
-| Finding and reusing code | [GitHub Repos Asset Catalogue](https://cyberdudeuk.github.io/github-repos-asset-catalogue/) |
+| Finding and reusing code | [GitHub Repos Asset Catalogue](https://gds-dtx.github.io/github-repos-asset-catalogue/) |
 | Knowledge mapping | [The Knowledge Web](https://github.com/cyberdudeuk/knowledge-web) (a single file in the repository) |
 | Skills and development | [Plainspoken](https://cyberdudeuk.github.io/plainspoken/) |
 | Community and heritage | [Black History and Heritage Hub](https://cyberdudeuk.github.io/black-mixed-heritage/) |

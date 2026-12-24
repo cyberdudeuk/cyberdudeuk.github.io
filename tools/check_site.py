@@ -362,6 +362,9 @@ def problems(root):
         check(to.startswith('https://gds-dtx.github.io/') and to.endswith('/'), f'L31 moved project {path} forwards outside gds-dtx.github.io: {to}')
         check(f'"{path}": "{to}"' in nf, f'L31 404.html does not forward /{path}/ to {to}')
         check(f'<a href="{htmllib.escape(to)}">' in nf, f'L31 404.html does not list where {path} moved to')
+        # D-50: the README and the How I work page linked old addresses that L3 (cards only) never read.
+        for page in (n for n in ('README.md', 'how-i-work/index.html') if (root / n).exists()):  # L30 reports a missing page
+            check(f'https://cyberdudeuk.github.io/{path}/' not in (root / page).read_text(encoding='utf-8'), f'L31 {page} links the old address of {path}')
         check(not (root / path).exists(), f'L31 a folder /{path}/ here would hide the forward for a moved project')
     # L11: the licence names its holder in full (D-01: it read "Copyright (c) 2026 Em").
     lic = (root / 'LICENSE').read_text(encoding='utf-8')
